@@ -11,40 +11,37 @@
       --primary-navy: #0f294a;
       --primary-blue: #1d4ed8;
       --accent-gold: #eab308;
-      --bg-soft: #f4f7fb;
+      --bg-soft: #f1f5f9;
     }
 
     body {
       background-color: var(--bg-soft);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      color: #1e293b;
+      color: #0f172a;
       overflow-x: hidden;
     }
 
     .fade-in-up {
-      animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Header Rasmi */
     .school-header {
-      position: relative;
-      background: linear-gradient(90deg, rgba(10, 25, 52, 0.88) 0%, rgba(15, 41, 74, 0.72) 55%, rgba(10, 25, 52, 0.90) 100%),
+      background: linear-gradient(90deg, rgba(10, 25, 52, 0.90) 0%, rgba(15, 41, 74, 0.78) 55%, rgba(10, 25, 52, 0.92) 100%),
                   url('header-ict.jpg') center / cover no-repeat;
       color: #ffffff;
-      padding: 30px 0;
+      padding: 28px 0;
       border-bottom: 4px solid var(--accent-gold);
-      box-shadow: 0 12px 28px -6px rgba(15, 41, 74, 0.3);
-      overflow: hidden;
+      box-shadow: 0 10px 25px -6px rgba(15, 41, 74, 0.25);
     }
 
     .header-content {
-      position: relative;
-      z-index: 2;
-      min-height: 105px;
+      min-height: 100px;
     }
 
     .school-title {
@@ -58,7 +55,7 @@
       border: 1.5px solid rgba(255, 255, 255, 0.35);
       color: #ffffff;
       backdrop-filter: blur(8px);
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
       white-space: nowrap;
     }
 
@@ -71,21 +68,21 @@
 
     .custom-card {
       background: #ffffff;
-      border: none;
-      border-radius: 18px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
 
-    /* Kotak Checkbox Nombor Peranti */
+    /* Grid Checkbox Nombor Peranti */
     .unit-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
       gap: 8px;
       background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #cbd5e1;
       border-radius: 12px;
       padding: 12px;
-      max-height: 185px;
+      max-height: 180px;
       overflow-y: auto;
     }
 
@@ -97,10 +94,10 @@
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       padding: 6px 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      user-select: none;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
 
@@ -116,28 +113,59 @@
 
     .form-control, .form-select {
       border-radius: 10px;
-      border: 1.5px solid #e2e8f0;
-      padding: 10px 14px;
+      border: 1.5px solid #cbd5e1;
+      padding: 9px 12px;
+      font-size: 0.9rem;
     }
 
     .btn-submit {
       background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
       border: none;
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px 16px;
       font-weight: 700;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
 
     .btn-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.3);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(29, 78, 216, 0.28);
+    }
+
+    /* Jadual Kemas & Tidak Berterabur */
+    .live-table th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #475569;
+      background-color: #f8fafc;
+      white-space: nowrap;
+      padding: 12px 10px;
+    }
+
+    .live-table td {
+      padding: 12px 10px;
+      vertical-align: middle;
+      font-size: 0.86rem;
+    }
+
+    .time-badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
     }
 
     .status-pill {
-      padding: 5px 11px;
-      border-radius: 50px;
-      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
       font-weight: 700;
       display: inline-block;
       white-space: nowrap;
@@ -146,6 +174,22 @@
     .status-pending { background-color: #fef9c3; color: #854d0e; }
     .status-rejected { background-color: #fee2e2; color: #991b1b; }
     .status-returned { background-color: #e0f2fe; color: #075985; }
+
+    .action-group {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .btn-return-pill {
+      white-space: nowrap;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
 
     .loading-overlay {
       display: none;
@@ -161,45 +205,34 @@
 
     .admin-banner {
       background: #fffbeb;
-      border: 1.5px solid #fde047;
+      border: 1.5px solid #facc15;
       border-radius: 14px;
     }
 
-    .print-meta {
+    /* Mod Cetakan Khas (Hanya Cetak Laporan Bulanan) */
+    .print-report-area {
       display: none;
     }
 
-    /* Gaya Khas Cetakan Admin */
     @media print {
-      body {
-        background: #ffffff !important;
-        font-size: 11pt;
-      }
-      .no-print, #btnOpenAdmin, #btnLogoutAdmin, #adminActiveBar,
-      .booking-col, .action-col, .modal, #loader, #alertBox {
+      body.printing-month > *:not(.print-report-area) {
         display: none !important;
       }
-      .schedule-col {
-        width: 100% !important;
-        max-width: 100% !important;
-        flex: 0 0 100% !important;
+      body.printing-month .print-report-area {
+        display: block !important;
+        padding: 16px;
+        background: #ffffff;
+        color: #0f172a;
       }
-      .custom-card {
-        box-shadow: none !important;
-        padding: 0 !important;
+      .print-report-header {
+        border-bottom: 3px solid #0f294a;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
       }
-      .school-header {
-        padding: 16px 0 !important;
-        margin-bottom: 16px !important;
-        box-shadow: none !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .print-meta {
-        display: block;
-        margin-bottom: 12px;
-        font-size: 0.85rem;
-        color: #334155;
+      .print-table th, .print-table td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 8px !important;
+        font-size: 0.82rem !important;
       }
       .status-pill, .badge {
         -webkit-print-color-adjust: exact;
@@ -215,15 +248,15 @@
   <div class="fw-bold text-dark" id="loaderText">Menyegerakkan data sistem...</div>
 </div>
 
-<!-- Header Utama -->
+<!-- HEADER UTAMA -->
 <header class="school-header mb-4">
   <div class="container header-content d-flex flex-column justify-content-between">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
       <span class="badge bg-warning text-dark fw-bold px-3 py-2 rounded-pill shadow-sm">
-        💻 UNIT ICT • TRANSFORMASI DIGITAL SEKOLAH
+        💻 UNIT ICT • SEKOLAH KEBANGSAAN SUNGAI TIRAM
       </span>
 
-      <div class="d-flex align-items-center gap-2 no-print">
+      <div class="d-flex align-items-center gap-2">
         <button id="btnOpenAdmin" class="btn admin-btn-top rounded-pill px-4 py-2 btn-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#adminLoginModal">
           🔐 Log Masuk Penyelaras ICT
         </button>
@@ -233,33 +266,34 @@
       </div>
     </div>
 
-    <div class="mt-auto pt-2">
+    <div class="mt-auto pt-1">
       <h1 class="h2 fw-extrabold school-title mb-1">SEKOLAH KEBANGSAAN SUNGAI TIRAM</h1>
-      <p class="mb-0 text-light opacity-90">Sistem Tempahan &amp; Semakan Live Peranti ICT (Laptop &amp; iPad)</p>
+      <p class="mb-0 text-light opacity-90 small">Sistem Tempahan &amp; Semakan Live Peranti ICT (Laptop &amp; iPad)</p>
     </div>
   </div>
 </header>
 
-<div class="container mb-5">
-  <!-- Panel Kawalan Admin -->
+<!-- KANDUNGAN UTAMA -->
+<div class="container mb-5 main-container">
+  <!-- Panel Kawalan Penyelaras ICT -->
   <div id="adminActiveBar" class="admin-banner p-3 mb-4 d-none fade-in-up">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
       <div>
         <span class="fw-bold text-dark">🛠️ Mod Penyelaras ICT Aktif:</span>
-        <span class="text-muted small ms-1">Kemaskini status kelulusan guru atau cetak rekod tempahan rasmi.</span>
+        <span class="text-muted small ms-1">Luluskan/tolak permohonan atau buka laman cetak laporan bulanan.</span>
       </div>
-      <div class="d-flex align-items-center gap-2">
-        <button type="button" class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold" onclick="printSchedule()">
-          🖨️ Cetak Rekod Tempahan
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <button type="button" class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold" onclick="openMonthlyPrintModal()">
+          🖨️ Laman Cetak Mengikut Bulan
         </button>
-        <span class="badge bg-warning text-dark">Akses Pentadbir</span>
+        <span class="badge bg-warning text-dark">Penyelaras ICT</span>
       </div>
     </div>
   </div>
 
-  <div class="row g-4">
-    <!-- BORANG TEMPAHAN GURU -->
-    <div class="col-lg-5 booking-col fade-in-up">
+  <div class="row g-4 align-items-start">
+    <!-- BORANG TEMPAHAN -->
+    <div class="col-lg-5 fade-in-up">
       <div class="custom-card p-4">
         <div class="d-flex align-items-center gap-2 mb-3">
           <div class="bg-primary bg-opacity-10 text-primary p-2 rounded-3 fw-bold">📝</div>
@@ -297,7 +331,6 @@
             </select>
           </div>
 
-          <!-- CHECKBOX NOMBOR PERANTI -->
           <div class="mb-3">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <label class="form-label fw-semibold small mb-0">Nombor Peranti (Tick Unit)</label>
@@ -309,11 +342,9 @@
             <input type="hidden" id="kuantiti" value="0">
           </div>
 
-          <div class="row g-2 mb-3">
-            <div class="col-12">
-              <label class="form-label fw-semibold small">Tarikh Penggunaan</label>
-              <input type="date" class="form-control" id="tarikhGuna" required onchange="renderUnitCheckboxes()">
-            </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold small">Tarikh Penggunaan</label>
+            <input type="date" class="form-control" id="tarikhGuna" required onchange="renderUnitCheckboxes()">
           </div>
 
           <div class="row g-2 mb-3">
@@ -349,33 +380,31 @@
       </div>
     </div>
 
-    <!-- JADUAL LIVE & KAWALAN -->
-    <div class="col-lg-7 schedule-col fade-in-up" style="animation-delay: 0.1s;">
+    <!-- JADUAL LIVE -->
+    <div class="col-lg-7 fade-in-up" style="animation-delay: 0.08s;">
       <div class="custom-card p-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
           <div class="d-flex align-items-center gap-2">
-            <div class="bg-success bg-opacity-10 text-success p-2 rounded-3 fw-bold no-print">📅</div>
+            <div class="bg-success bg-opacity-10 text-success p-2 rounded-3 fw-bold">📅</div>
             <div>
               <h5 class="fw-bold mb-0">Jadual Tempahan &amp; Keberadaan Peranti (Live)</h5>
-              <small class="text-muted">Peminjam boleh menandakan "Selesai &amp; Dipulangkan" selepas guna</small>
+              <small class="text-muted">Tandakan "Dipulangkan" selepas selesai menggunakan peranti</small>
             </div>
           </div>
-          <button class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold no-print" onclick="loadData()">
+          <button class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold" onclick="loadData()">
             🔄 Segar Semula
           </button>
         </div>
 
-        <div class="print-meta" id="printMetaInfo"></div>
-
         <div class="table-responsive">
-          <table class="table table-hover align-middle mb-0">
-            <thead class="table-light">
-              <tr class="small text-uppercase text-muted">
+          <table class="table table-hover live-table mb-0">
+            <thead>
+              <tr>
                 <th>Tarikh &amp; Masa</th>
                 <th>Peranti &amp; No. Unit</th>
                 <th>Peminjam &amp; Lokasi</th>
                 <th>Status</th>
-                <th class="text-end action-col">Tindakan</th>
+                <th class="text-end">Tindakan</th>
               </tr>
             </thead>
             <tbody id="liveTableBody">
@@ -414,9 +443,79 @@
   </div>
 </div>
 
+<!-- LAMAN / MODAL CETAK MENGIKUT BULAN UNTUK PENYELARAS ICT -->
+<div class="modal fade" id="monthlyPrintModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header bg-light border-bottom">
+        <div>
+          <h5 class="modal-title fw-bold mb-0">🖨️ Laman Laporan &amp; Cetakan Mengikut Bulan</h5>
+          <small class="text-muted">Penyelaras ICT — SK Sungai Tiram</small>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row g-3 align-items-end mb-4 bg-light p-3 rounded-3 border">
+          <div class="col-md-5">
+            <label class="form-label fw-bold small mb-1">Pilih Bulan Rekod</label>
+            <select class="form-select" id="printMonthSelect" onchange="renderMonthlyPreview()">
+              <option value="">-- Memuatkan bulan --</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-bold small mb-1">Tapis Status</label>
+            <select class="form-select" id="printStatusFilter" onchange="renderMonthlyPreview()">
+              <option value="ALL">Semua Status</option>
+              <option value="Diluluskan">Diluluskan</option>
+              <option value="Selesai & Dipulangkan">Selesai &amp; Dipulangkan</option>
+              <option value="Menunggu Kelulusan">Menunggu Kelulusan</option>
+              <option value="Ditolak">Ditolak</option>
+            </select>
+          </div>
+          <div class="col-md-3 d-grid">
+            <button type="button" class="btn btn-success fw-bold rounded-3" onclick="executeMonthlyPrint()">
+              🖨️ Cetak Bulan Ini
+            </button>
+          </div>
+        </div>
+
+        <div id="monthlySummaryRow" class="row g-3 mb-3"></div>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm align-middle mb-0">
+            <thead class="table-secondary">
+              <tr>
+                <th>Bil</th>
+                <th>ID</th>
+                <th>Tarikh</th>
+                <th>Masa</th>
+                <th>Peranti &amp; No. Unit</th>
+                <th>Kuantiti</th>
+                <th>Peminjam &amp; Lokasi</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="monthlyPreviewBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KANDUNGAN KHAS KETIKA MENCETAK BULAN -->
+<div class="print-report-area" id="printReportArea"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
   const SCRIPT_URL = 'https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbwIaSp3CiThHGeO83vCtxvmlhJ02JF13z94mqmJV2ESpPPJWFVlRKO6foUJZ0SPl78C/exec';
+
+  const BULAN_MELAYU = {
+    '01': 'Januari', '02': 'Februari', '03': 'Mac', '04': 'April',
+    '05': 'Mei', '06': 'Jun', '07': 'Julai', '08': 'Ogos',
+    '09': 'September', '10': 'Oktober', '11': 'November', '12': 'Disember'
+  };
 
   let guruData = [];
   let perantiData = [];
@@ -471,7 +570,6 @@
     document.getElementById('noTel').value = found ? found.tel : '';
   }
 
-  // Semak unit yang sedang digunakan pada tarikh & masa dipilih
   function getOccupiedUnits(perantiNama, tarikh, mula, tamat) {
     const occupied = new Set();
     if (!perantiNama || !tarikh || !mula || !tamat || mula >= tamat) return occupied;
@@ -527,6 +625,12 @@
     document.getElementById('selectedCountBadge').innerText = `${count} unit dipilih`;
   }
 
+  function formatMonthLabel(bulanKey) {
+    if (!bulanKey || !bulanKey.includes('-')) return 'Semua Bulan';
+    const [year, month] = bulanKey.split('-');
+    return `${BULAN_MELAYU[month] || month} ${year}`;
+  }
+
   function renderLiveTable() {
     const tbody = document.getElementById('liveTableBody');
     const filteredList = isAdmin
@@ -545,48 +649,45 @@
       if (b.status === 'Ditolak') badgeClass = 'status-rejected';
       if (b.status === 'Selesai & Dipulangkan') badgeClass = 'status-returned';
 
-      let actionButtons = '';
-
-      // Peminjam boleh tandakan "Selesai & Dipulangkan" untuk tempahan yang belum dipulangkan / belum ditolak
+      const buttons = [];
       if (b.status !== 'Selesai & Dipulangkan' && b.status !== 'Ditolak') {
-        actionButtons += `
-          <button type="button" class="btn btn-outline-info btn-sm rounded-pill px-2 py-1 me-1" title="Tandakan peranti telah dipulangkan" onclick="markAsReturned('${b.id}')">
+        buttons.push(`
+          <button type="button" class="btn btn-outline-primary btn-return-pill" title="Tandakan peranti telah dipulangkan" onclick="markAsReturned('${escapeJs(b.id)}')">
             📦 Dipulangkan
           </button>
-        `;
+        `);
       }
 
-      // Admin boleh meluluskan atau menolak
       if (isAdmin) {
-        actionButtons += `
+        buttons.push(`
           <div class="btn-group btn-group-sm" role="group">
-            <button type="button" class="btn btn-outline-success" title="Luluskan" onclick="updateBookingStatus('${b.id}', 'Diluluskan')">✔</button>
-            <button type="button" class="btn btn-outline-danger" title="Tolak" onclick="updateBookingStatus('${b.id}', 'Ditolak')">✖</button>
+            <button type="button" class="btn btn-outline-success" title="Luluskan" onclick="updateBookingStatus('${escapeJs(b.id)}', 'Diluluskan')">✔</button>
+            <button type="button" class="btn btn-outline-danger" title="Tolak" onclick="updateBookingStatus('${escapeJs(b.id)}', 'Ditolak')">✖</button>
           </div>
-        `;
+        `);
       }
 
-      if (!actionButtons) {
-        actionButtons = '<span class="text-muted small">-</span>';
-      }
+      const actionHtml = buttons.length > 0
+        ? `<div class="action-group">${buttons.join('')}</div>`
+        : '<span class="text-muted small">-</span>';
 
       tbody.innerHTML += `
         <tr>
           <td>
             <div class="fw-bold text-dark">${escapeHtml(b.tarikhPaparan)}</div>
-            <span class="badge bg-light text-secondary border">${escapeHtml(b.masaMula)} - ${escapeHtml(b.masaTamat)}</span>
+            <span class="time-badge">${escapeHtml(b.masaMula)} - ${escapeHtml(b.masaTamat)}</span>
           </td>
           <td>
-            <div class="fw-bold text-primary">${escapeHtml(b.peranti)} <span class="text-dark small">(${b.kuantiti} unit)</span></div>
+            <div class="fw-bold text-primary">${escapeHtml(b.peranti)} <span class="text-dark small">(${escapeHtml(b.kuantiti)} unit)</span></div>
             <div class="small text-secondary fw-semibold">Unit: ${escapeHtml(b.noPeranti)}</div>
             <small class="text-muted">${escapeHtml(b.id)}</small>
           </td>
           <td>
-            <div class="fw-semibold">${escapeHtml(b.namaGuru)}</div>
-            <small class="text-muted">📍 ${escapeHtml(b.kelas)}</small>
+            <div class="fw-semibold text-dark">${escapeHtml(b.namaGuru)}</div>
+            <div class="small text-muted">📍 ${escapeHtml(b.kelas)}</div>
           </td>
           <td><span class="status-pill ${badgeClass}">${escapeHtml(b.status)}</span></td>
-          <td class="text-end action-col">${actionButtons}</td>
+          <td class="text-end">${actionHtml}</td>
         </tr>
       `;
     });
@@ -655,10 +756,7 @@
       const response = await fetch(SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'markReturned',
-          idTempahan
-        })
+        body: JSON.stringify({ action: 'markReturned', idTempahan })
       });
       const res = await response.json();
 
@@ -682,7 +780,7 @@
     const username = document.getElementById('adminUser').value.trim();
     const password = document.getElementById('adminPass').value.trim();
 
-    toggleLoader(true, 'Mengesahkan kelayakan Admin...');
+    toggleLoader(true, 'Mengesahkan kelayakan Penyelaras ICT...');
     try {
       const response = await fetch(SCRIPT_URL, {
         method: 'POST',
@@ -756,14 +854,137 @@
     renderLiveTable();
   }
 
-  function printSchedule() {
+  // LAMAN CETAK MENGIKUT BULAN (PENYELARAS ICT)
+  function openMonthlyPrintModal() {
     if (!isAdmin) return;
-    const now = new Date().toLocaleString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur' });
-    document.getElementById('printMetaInfo').innerHTML = `
-      <strong>Laporan Rasmi Rekod Tempahan Peranti ICT — SK Sungai Tiram</strong><br>
-      Dicetak oleh: Penyelaras ICT | Tarikh &amp; Masa Cetakan: ${escapeHtml(now)}
+
+    const months = Array.from(new Set(currentBookings.map(b => b.bulanKey).filter(Boolean))).sort().reverse();
+    const monthSelect = document.getElementById('printMonthSelect');
+
+    if (months.length === 0) {
+      const nowKey = new Date().toISOString().slice(0, 7);
+      monthSelect.innerHTML = `<option value="${nowKey}">${formatMonthLabel(nowKey)}</option>`;
+    } else {
+      monthSelect.innerHTML = months.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(formatMonthLabel(m))}</option>`).join('');
+    }
+
+    renderMonthlyPreview();
+    const modal = new bootstrap.Modal(document.getElementById('monthlyPrintModal'));
+    modal.show();
+  }
+
+  function getFilteredMonthlyRecords() {
+    const selectedMonth = document.getElementById('printMonthSelect').value;
+    const selectedStatus = document.getElementById('printStatusFilter').value;
+
+    return currentBookings.filter(b => {
+      const matchMonth = !selectedMonth || b.bulanKey === selectedMonth;
+      const matchStatus = selectedStatus === 'ALL' || b.status === selectedStatus;
+      return matchMonth && matchStatus;
+    });
+  }
+
+  function renderMonthlyPreview() {
+    const records = getFilteredMonthlyRecords();
+    const totalBookings = records.length;
+    const totalUnits = records.reduce((sum, r) => sum + (Number(r.kuantiti) || 0), 0);
+    const totalReturned = records.filter(r => r.status === 'Selesai & Dipulangkan').length;
+
+    document.getElementById('monthlySummaryRow').innerHTML = `
+      <div class="col-4">
+        <div class="p-3 rounded-3 border bg-white text-center">
+          <div class="small text-muted">Jumlah Tempahan</div>
+          <div class="h5 fw-bold text-primary mb-0">${totalBookings}</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="p-3 rounded-3 border bg-white text-center">
+          <div class="small text-muted">Jumlah Unit Digunakan</div>
+          <div class="h5 fw-bold text-dark mb-0">${totalUnits}</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="p-3 rounded-3 border bg-white text-center">
+          <div class="small text-muted">Selesai &amp; Dipulangkan</div>
+          <div class="h5 fw-bold text-success mb-0">${totalReturned}</div>
+        </div>
+      </div>
     `;
+
+    const tbody = document.getElementById('monthlyPreviewBody');
+    if (records.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Tiada rekod tempahan bagi bulan/status yang dipilih.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = records.map((r, idx) => `
+      <tr>
+        <td>${idx + 1}</td>
+        <td class="fw-semibold">${escapeHtml(r.id)}</td>
+        <td>${escapeHtml(r.tarikhPaparan)}</td>
+        <td>${escapeHtml(r.masaMula)} - ${escapeHtml(r.masaTamat)}</td>
+        <td><strong>${escapeHtml(r.peranti)}</strong><br><small>Unit: ${escapeHtml(r.noPeranti)}</small></td>
+        <td>${escapeHtml(r.kuantiti)}</td>
+        <td>${escapeHtml(r.namaGuru)}<br><small>Lokasi: ${escapeHtml(r.kelas)}</small></td>
+        <td>${escapeHtml(r.status)}</td>
+      </tr>
+    `).join('');
+  }
+
+  function executeMonthlyPrint() {
+    if (!isAdmin) return;
+    const selectedMonth = document.getElementById('printMonthSelect').value;
+    const selectedStatus = document.getElementById('printStatusFilter').value;
+    const monthTitle = formatMonthLabel(selectedMonth);
+    const records = getFilteredMonthlyRecords();
+    const totalUnits = records.reduce((sum, r) => sum + (Number(r.kuantiti) || 0), 0);
+    const printedAt = new Date().toLocaleString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur' });
+
+    const rowsHtml = records.length === 0
+      ? '<tr><td colspan="8" style="text-align:center;">Tiada rekod bagi bulan ini.</td></tr>'
+      : records.map((r, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(r.id)}</td>
+            <td>${escapeHtml(r.tarikhPaparan)}</td>
+            <td>${escapeHtml(r.masaMula)} - ${escapeHtml(r.masaTamat)}</td>
+            <td><strong>${escapeHtml(r.peranti)}</strong><br><small>Unit: ${escapeHtml(r.noPeranti)}</small></td>
+            <td>${escapeHtml(r.kuantiti)}</td>
+            <td>${escapeHtml(r.namaGuru)} (${escapeHtml(r.kelas)})</td>
+            <td>${escapeHtml(r.status)}</td>
+          </tr>
+        `).join('');
+
+    document.getElementById('printReportArea').innerHTML = `
+      <div class="print-report-header">
+        <h3 style="margin:0; font-weight:800;">SEKOLAH KEBANGSAAN SUNGAI TIRAM</h3>
+        <div style="font-size:0.95rem; font-weight:600;">LAPORAN BULANAN TEMPAHAN &amp; PEMULANGAN PERANTI ICT — ${escapeHtml(monthTitle.toUpperCase())}</div>
+        <div style="font-size:0.8rem; color:#475569; margin-top:4px;">
+          Penapis Status: ${escapeHtml(selectedStatus)} | Jumlah Rekod: ${records.length} | Jumlah Unit: ${totalUnits} | Dicetak pada: ${escapeHtml(printedAt)}
+        </div>
+      </div>
+      <table class="table print-table" style="width:100%; border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th>Bil</th>
+            <th>ID</th>
+            <th>Tarikh</th>
+            <th>Masa</th>
+            <th>Peranti &amp; Unit</th>
+            <th>Unit</th>
+            <th>Peminjam &amp; Lokasi</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    `;
+
+    document.body.classList.add('printing-month');
     window.print();
+    setTimeout(() => {
+      document.body.classList.remove('printing-month');
+    }, 500);
   }
 
   function showAlert(type, msg) {
@@ -782,6 +1003,10 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function escapeJs(str) {
+    return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   }
 </script>
 
