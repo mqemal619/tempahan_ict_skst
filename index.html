@@ -22,21 +22,20 @@
     }
 
     .fade-in-up {
-      animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Header Banner ICT dengan Lencana SK Sungai Tiram */
     .school-header {
       position: relative;
       background: linear-gradient(90deg, rgba(10, 25, 52, 0.88) 0%, rgba(15, 41, 74, 0.72) 55%, rgba(10, 25, 52, 0.90) 100%),
                   url('header-ict.jpg') center / cover no-repeat;
       color: #ffffff;
-      padding: 32px 0;
+      padding: 30px 0;
       border-bottom: 4px solid var(--accent-gold);
       box-shadow: 0 12px 28px -6px rgba(15, 41, 74, 0.3);
       overflow: hidden;
@@ -45,7 +44,7 @@
     .header-content {
       position: relative;
       z-index: 2;
-      min-height: 110px;
+      min-height: 105px;
     }
 
     .school-title {
@@ -68,7 +67,6 @@
       color: #0f172a;
       border-color: var(--accent-gold);
       font-weight: 700;
-      transform: translateY(-1px);
     }
 
     .custom-card {
@@ -78,16 +76,48 @@
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
     }
 
+    /* Kotak Checkbox Nombor Peranti */
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 8px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 185px;
+      overflow-y: auto;
+    }
+
+    .unit-check-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .unit-check-item:hover {
+      border-color: var(--primary-blue);
+      background: #eff6ff;
+    }
+
+    .unit-check-item input:checked + span {
+      color: var(--primary-blue);
+      font-weight: 700;
+    }
+
     .form-control, .form-select {
       border-radius: 10px;
       border: 1.5px solid #e2e8f0;
       padding: 10px 14px;
-      transition: all 0.2s ease;
-    }
-
-    .form-control:focus, .form-select:focus {
-      border-color: var(--primary-blue);
-      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
     }
 
     .btn-submit {
@@ -105,15 +135,17 @@
     }
 
     .status-pill {
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: 50px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       display: inline-block;
+      white-space: nowrap;
     }
     .status-approved { background-color: #dcfce7; color: #166534; }
     .status-pending { background-color: #fef9c3; color: #854d0e; }
     .status-rejected { background-color: #fee2e2; color: #991b1b; }
+    .status-returned { background-color: #e0f2fe; color: #075985; }
 
     .loading-overlay {
       display: none;
@@ -133,14 +165,45 @@
       border-radius: 14px;
     }
 
-    @media (max-width: 767.98px) {
-      .school-header {
-        background: linear-gradient(180deg, rgba(10, 25, 52, 0.92) 0%, rgba(15, 41, 74, 0.85) 100%),
-                    url('header-ict.jpg') left center / cover no-repeat;
-        padding: 24px 0;
+    .print-meta {
+      display: none;
+    }
+
+    /* Gaya Khas Cetakan Admin */
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 11pt;
       }
-      .header-content {
-        min-height: auto;
+      .no-print, #btnOpenAdmin, #btnLogoutAdmin, #adminActiveBar,
+      .booking-col, .action-col, .modal, #loader, #alertBox {
+        display: none !important;
+      }
+      .schedule-col {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+      }
+      .custom-card {
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .school-header {
+        padding: 16px 0 !important;
+        margin-bottom: 16px !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-meta {
+        display: block;
+        margin-bottom: 12px;
+        font-size: 0.85rem;
+        color: #334155;
+      }
+      .status-pill, .badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
     }
   </style>
@@ -160,7 +223,7 @@
         💻 UNIT ICT • TRANSFORMASI DIGITAL SEKOLAH
       </span>
 
-      <div class="d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2 no-print">
         <button id="btnOpenAdmin" class="btn admin-btn-top rounded-pill px-4 py-2 btn-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#adminLoginModal">
           🔐 Log Masuk Penyelaras ICT
         </button>
@@ -178,25 +241,31 @@
 </header>
 
 <div class="container mb-5">
+  <!-- Panel Kawalan Admin -->
   <div id="adminActiveBar" class="admin-banner p-3 mb-4 d-none fade-in-up">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
       <div>
         <span class="fw-bold text-dark">🛠️ Mod Penyelaras ICT Aktif:</span>
-        <span class="text-muted small ms-1">Anda boleh meluluskan atau menolak permohonan guru secara terus pada jadual di bawah.</span>
+        <span class="text-muted small ms-1">Kemaskini status kelulusan guru atau cetak rekod tempahan rasmi.</span>
       </div>
-      <span class="badge bg-dark">Akses Pentadbir</span>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold" onclick="printSchedule()">
+          🖨️ Cetak Rekod Tempahan
+        </button>
+        <span class="badge bg-warning text-dark">Akses Pentadbir</span>
+      </div>
     </div>
   </div>
 
   <div class="row g-4">
     <!-- BORANG TEMPAHAN GURU -->
-    <div class="col-lg-5 fade-in-up">
+    <div class="col-lg-5 booking-col fade-in-up">
       <div class="custom-card p-4">
         <div class="d-flex align-items-center gap-2 mb-3">
           <div class="bg-primary bg-opacity-10 text-primary p-2 rounded-3 fw-bold">📝</div>
           <div>
             <h5 class="fw-bold mb-0">Borang Tempahan Peranti</h5>
-            <small class="text-muted">Lengkapkan maklumat penggunaan anda</small>
+            <small class="text-muted">Tick nombor unit peranti yang dipinjam</small>
           </div>
         </div>
 
@@ -223,30 +292,38 @@
 
           <div class="mb-3">
             <label class="form-label fw-semibold small">Pilih Peranti / Set</label>
-            <select class="form-select" id="peranti" required>
+            <select class="form-select" id="peranti" required onchange="renderUnitCheckboxes()">
               <option value="">-- Memuatkan senarai peranti... --</option>
             </select>
           </div>
 
-          <div class="row g-2 mb-3">
-            <div class="col-7">
-              <label class="form-label fw-semibold small">Tarikh Penggunaan</label>
-              <input type="date" class="form-control" id="tarikhGuna" required>
+          <!-- CHECKBOX NOMBOR PERANTI -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label fw-semibold small mb-0">Nombor Peranti (Tick Unit)</label>
+              <span class="badge bg-primary bg-opacity-10 text-primary" id="selectedCountBadge">0 unit dipilih</span>
             </div>
-            <div class="col-5">
-              <label class="form-label fw-semibold small">Kuantiti Unit</label>
-              <input type="number" class="form-control" id="kuantiti" value="1" min="1" max="40" required>
+            <div class="unit-grid" id="unitCheckboxContainer">
+              <div class="text-muted small fst-italic" style="grid-column: 1 / -1;">Sila pilih jenis peranti dahulu untuk memaparkan nombor unit.</div>
+            </div>
+            <input type="hidden" id="kuantiti" value="0">
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-12">
+              <label class="form-label fw-semibold small">Tarikh Penggunaan</label>
+              <input type="date" class="form-control" id="tarikhGuna" required onchange="renderUnitCheckboxes()">
             </div>
           </div>
 
           <div class="row g-2 mb-3">
             <div class="col-6">
               <label class="form-label fw-semibold small">Masa Mula</label>
-              <input type="time" class="form-control" id="masaMula" required>
+              <input type="time" class="form-control" id="masaMula" required onchange="renderUnitCheckboxes()">
             </div>
             <div class="col-6">
               <label class="form-label fw-semibold small">Masa Tamat</label>
-              <input type="time" class="form-control" id="masaTamat" required>
+              <input type="time" class="form-control" id="masaTamat" required onchange="renderUnitCheckboxes()">
             </div>
           </div>
 
@@ -272,31 +349,33 @@
       </div>
     </div>
 
-    <!-- JADUAL LIVE & KAWALAN ADMIN -->
-    <div class="col-lg-7 fade-in-up" style="animation-delay: 0.1s;">
+    <!-- JADUAL LIVE & KAWALAN -->
+    <div class="col-lg-7 schedule-col fade-in-up" style="animation-delay: 0.1s;">
       <div class="custom-card p-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
           <div class="d-flex align-items-center gap-2">
-            <div class="bg-success bg-opacity-10 text-success p-2 rounded-3 fw-bold">📅</div>
+            <div class="bg-success bg-opacity-10 text-success p-2 rounded-3 fw-bold no-print">📅</div>
             <div>
-              <h5 class="fw-bold mb-0">Jadual Tempahan Semasa (Live)</h5>
-              <small class="text-muted">Semak kekosongan slot sebelum menempah</small>
+              <h5 class="fw-bold mb-0">Jadual Tempahan &amp; Keberadaan Peranti (Live)</h5>
+              <small class="text-muted">Peminjam boleh menandakan "Selesai &amp; Dipulangkan" selepas guna</small>
             </div>
           </div>
-          <button class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold" onclick="loadData()">
+          <button class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold no-print" onclick="loadData()">
             🔄 Segar Semula
           </button>
         </div>
+
+        <div class="print-meta" id="printMetaInfo"></div>
 
         <div class="table-responsive">
           <table class="table table-hover align-middle mb-0">
             <thead class="table-light">
               <tr class="small text-uppercase text-muted">
                 <th>Tarikh &amp; Masa</th>
-                <th>Peranti</th>
+                <th>Peranti &amp; No. Unit</th>
                 <th>Peminjam &amp; Lokasi</th>
                 <th>Status</th>
-                <th id="adminColHeader" class="d-none text-end">Tindakan Admin</th>
+                <th class="text-end action-col">Tindakan</th>
               </tr>
             </thead>
             <tbody id="liveTableBody">
@@ -340,6 +419,7 @@
   const SCRIPT_URL = 'https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbwIaSp3CiThHGeO83vCtxvmlhJ02JF13z94mqmJV2ESpPPJWFVlRKO6foUJZ0SPl78C/exec';
 
   let guruData = [];
+  let perantiData = [];
   let currentBookings = [];
   let isAdmin = false;
   let adminCreds = { username: '', password: '' };
@@ -364,16 +444,18 @@
       const guruSelect = document.getElementById('namaGuru');
       guruSelect.innerHTML = '<option value="">-- Sila Pilih Nama Anda --</option>';
       guruData.forEach(g => {
-        guruSelect.innerHTML += `<option value="${g.nama}">${g.nama}</option>`;
+        guruSelect.innerHTML += `<option value="${escapeHtml(g.nama)}">${escapeHtml(g.nama)}</option>`;
       });
 
+      perantiData = data.peranti || [];
       const perantiSelect = document.getElementById('peranti');
       perantiSelect.innerHTML = '<option value="">-- Sila Pilih Peranti --</option>';
-      (data.peranti || []).forEach(p => {
-        perantiSelect.innerHTML += `<option value="${p.nama}">${p.nama} (Stok: ${p.stok})</option>`;
+      perantiData.forEach(p => {
+        perantiSelect.innerHTML += `<option value="${escapeHtml(p.nama)}">${escapeHtml(p.nama)} (${p.units.length} unit)</option>`;
       });
 
       currentBookings = data.tempahan || [];
+      renderUnitCheckboxes();
       renderLiveTable();
     } catch (error) {
       showAlert('danger', 'Gagal menyambung ke pangkalan data. Pastikan tetapan Apps Script adalah "Anyone".');
@@ -389,22 +471,70 @@
     document.getElementById('noTel').value = found ? found.tel : '';
   }
 
-  function renderLiveTable() {
-    const tbody = document.getElementById('liveTableBody');
-    const adminCol = document.getElementById('adminColHeader');
+  // Semak unit yang sedang digunakan pada tarikh & masa dipilih
+  function getOccupiedUnits(perantiNama, tarikh, mula, tamat) {
+    const occupied = new Set();
+    if (!perantiNama || !tarikh || !mula || !tamat || mula >= tamat) return occupied;
 
-    if (isAdmin) {
-      adminCol.classList.remove('d-none');
-    } else {
-      adminCol.classList.add('d-none');
+    currentBookings.forEach(b => {
+      if (b.status === 'Ditolak' || b.status === 'Selesai & Dipulangkan') return;
+      if (b.peranti === perantiNama && b.tarikh === tarikh) {
+        if (mula < b.masaTamat && tamat > b.masaMula) {
+          String(b.noPeranti || '').split(',').map(u => u.trim()).filter(Boolean).forEach(u => occupied.add(u));
+        }
+      }
+    });
+    return occupied;
+  }
+
+  function renderUnitCheckboxes() {
+    const container = document.getElementById('unitCheckboxContainer');
+    const selectedPerantiName = document.getElementById('peranti').value;
+    const tarikh = document.getElementById('tarikhGuna').value;
+    const mula = document.getElementById('masaMula').value;
+    const tamat = document.getElementById('masaTamat').value;
+
+    const foundPeranti = perantiData.find(p => p.nama === selectedPerantiName);
+    if (!foundPeranti) {
+      container.innerHTML = '<div class="text-muted small fst-italic" style="grid-column: 1 / -1;">Sila pilih jenis peranti dahulu untuk memaparkan nombor unit.</div>';
+      updateSelectedUnitCount();
+      return;
     }
 
+    const occupiedSet = getOccupiedUnits(selectedPerantiName, tarikh, mula, tamat);
+    container.innerHTML = '';
+
+    foundPeranti.units.forEach(unit => {
+      const isOccupied = occupiedSet.has(unit);
+      container.innerHTML += `
+        <label class="unit-check-item ${isOccupied ? 'opacity-50 bg-light' : ''}" title="${isOccupied ? 'Sedang ditempah pada waktu ini' : 'Tersedia'}">
+          <input type="checkbox" class="form-check-input unit-checkbox m-0" value="${escapeHtml(unit)}" ${isOccupied ? 'disabled' : ''} onchange="updateSelectedUnitCount()">
+          <span>${escapeHtml(unit)}</span>
+        </label>
+      `;
+    });
+
+    updateSelectedUnitCount();
+  }
+
+  function getCheckedUnits() {
+    return Array.from(document.querySelectorAll('.unit-checkbox:checked')).map(cb => cb.value);
+  }
+
+  function updateSelectedUnitCount() {
+    const count = getCheckedUnits().length;
+    document.getElementById('kuantiti').value = count;
+    document.getElementById('selectedCountBadge').innerText = `${count} unit dipilih`;
+  }
+
+  function renderLiveTable() {
+    const tbody = document.getElementById('liveTableBody');
     const filteredList = isAdmin
       ? currentBookings
       : currentBookings.filter(b => b.status !== 'Ditolak');
 
     if (filteredList.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="5" class="text-center text-success py-5 fw-semibold">✅ Tiada tempahan aktif. Semua peranti tersedia untuk ditempah!</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" class="text-center text-success py-5 fw-semibold">✅ Tiada tempahan aktif. Semua peranti tersedia!</td></tr>';
       return;
     }
 
@@ -413,35 +543,50 @@
       let badgeClass = 'status-pending';
       if (b.status === 'Diluluskan') badgeClass = 'status-approved';
       if (b.status === 'Ditolak') badgeClass = 'status-rejected';
+      if (b.status === 'Selesai & Dipulangkan') badgeClass = 'status-returned';
 
-      let adminControls = '';
-      if (isAdmin) {
-        adminControls = `
-          <td class="text-end">
-            <div class="btn-group btn-group-sm" role="group">
-              <button class="btn btn-outline-success" title="Luluskan" onclick="updateBookingStatus('${b.id}', 'Diluluskan')">✔</button>
-              <button class="btn btn-outline-danger" title="Tolak" onclick="updateBookingStatus('${b.id}', 'Ditolak')">✖</button>
-            </div>
-          </td>
+      let actionButtons = '';
+
+      // Peminjam boleh tandakan "Selesai & Dipulangkan" untuk tempahan yang belum dipulangkan / belum ditolak
+      if (b.status !== 'Selesai & Dipulangkan' && b.status !== 'Ditolak') {
+        actionButtons += `
+          <button type="button" class="btn btn-outline-info btn-sm rounded-pill px-2 py-1 me-1" title="Tandakan peranti telah dipulangkan" onclick="markAsReturned('${b.id}')">
+            📦 Dipulangkan
+          </button>
         `;
+      }
+
+      // Admin boleh meluluskan atau menolak
+      if (isAdmin) {
+        actionButtons += `
+          <div class="btn-group btn-group-sm" role="group">
+            <button type="button" class="btn btn-outline-success" title="Luluskan" onclick="updateBookingStatus('${b.id}', 'Diluluskan')">✔</button>
+            <button type="button" class="btn btn-outline-danger" title="Tolak" onclick="updateBookingStatus('${b.id}', 'Ditolak')">✖</button>
+          </div>
+        `;
+      }
+
+      if (!actionButtons) {
+        actionButtons = '<span class="text-muted small">-</span>';
       }
 
       tbody.innerHTML += `
         <tr>
           <td>
-            <div class="fw-bold text-dark">${b.tarikhPaparan}</div>
-            <span class="badge bg-light text-secondary border">${b.masaMula} - ${b.masaTamat}</span>
+            <div class="fw-bold text-dark">${escapeHtml(b.tarikhPaparan)}</div>
+            <span class="badge bg-light text-secondary border">${escapeHtml(b.masaMula)} - ${escapeHtml(b.masaTamat)}</span>
           </td>
           <td>
-            <div class="fw-bold text-primary">${b.peranti}</div>
-            <small class="text-muted">${b.kuantiti} unit • <span class="text-dark">${b.id}</span></small>
+            <div class="fw-bold text-primary">${escapeHtml(b.peranti)} <span class="text-dark small">(${b.kuantiti} unit)</span></div>
+            <div class="small text-secondary fw-semibold">Unit: ${escapeHtml(b.noPeranti)}</div>
+            <small class="text-muted">${escapeHtml(b.id)}</small>
           </td>
           <td>
-            <div class="fw-semibold">${b.namaGuru}</div>
-            <small class="text-muted">📍 ${b.kelas}</small>
+            <div class="fw-semibold">${escapeHtml(b.namaGuru)}</div>
+            <small class="text-muted">📍 ${escapeHtml(b.kelas)}</small>
           </td>
-          <td><span class="status-pill ${badgeClass}">${b.status}</span></td>
-          ${adminControls}
+          <td><span class="status-pill ${badgeClass}">${escapeHtml(b.status)}</span></td>
+          <td class="text-end action-col">${actionButtons}</td>
         </tr>
       `;
     });
@@ -451,9 +596,15 @@
     e.preventDefault();
     const masaMula = document.getElementById('masaMula').value;
     const masaTamat = document.getElementById('masaTamat').value;
+    const selectedUnits = getCheckedUnits();
 
     if (masaMula >= masaTamat) {
       showAlert('danger', 'Masa Tamat mestilah selepas Masa Mula.');
+      return;
+    }
+
+    if (selectedUnits.length === 0) {
+      showAlert('danger', 'Sila tick sekurang-kurangnya satu nombor peranti yang dipinjam.');
       return;
     }
 
@@ -462,7 +613,8 @@
       emailGuru: document.getElementById('emailGuru').value,
       noTel: document.getElementById('noTel').value,
       peranti: document.getElementById('peranti').value,
-      kuantiti: document.getElementById('kuantiti').value,
+      kuantiti: selectedUnits.length,
+      noPerantiList: selectedUnits,
       tarikhGuna: document.getElementById('tarikhGuna').value,
       masaMula: masaMula,
       masaTamat: masaTamat,
@@ -483,6 +635,7 @@
         showAlert('success', res.message);
         document.getElementById('bookingForm').reset();
         currentBookings = res.bookings;
+        renderUnitCheckboxes();
         renderLiveTable();
       } else {
         showAlert('danger', res.message);
@@ -493,6 +646,36 @@
       toggleLoader(false);
     }
   });
+
+  async function markAsReturned(idTempahan) {
+    if (!confirm(`Sahkan bahawa peranti bagi tempahan ${idTempahan} telah dipulangkan dalam keadaan baik?`)) return;
+
+    toggleLoader(true, 'Merekodkan pemulangan peranti...');
+    try {
+      const response = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'markReturned',
+          idTempahan
+        })
+      });
+      const res = await response.json();
+
+      if (res.success) {
+        showAlert('success', res.message);
+        currentBookings = res.bookings;
+        renderUnitCheckboxes();
+        renderLiveTable();
+      } else {
+        showAlert('danger', res.message);
+      }
+    } catch (err) {
+      showAlert('danger', 'Gagal mengemaskini status pemulangan.');
+    } finally {
+      toggleLoader(false);
+    }
+  }
 
   document.getElementById('adminLoginForm').addEventListener('submit', async function(e) {
     e.preventDefault();
@@ -522,7 +705,7 @@
         document.getElementById('adminLoginForm').reset();
         renderLiveTable();
       } else {
-        document.getElementById('loginAlert').innerHTML = `<div class="alert alert-danger py-2 small">${res.message}</div>`;
+        document.getElementById('loginAlert').innerHTML = `<div class="alert alert-danger py-2 small">${escapeHtml(res.message)}</div>`;
       }
     } catch (err) {
       document.getElementById('loginAlert').innerHTML = `<div class="alert alert-danger py-2 small">Ralat sambungan pelayan.</div>`;
@@ -532,7 +715,7 @@
   });
 
   async function updateBookingStatus(idTempahan, newStatus) {
-    if (!confirm(`Adakah anda pasti ingin menukar status tempahan ${idTempahan} kepada "${newStatus}"?`)) return;
+    if (!confirm(`Tukar status tempahan ${idTempahan} kepada "${newStatus}"?`)) return;
 
     toggleLoader(true, `Mengemaskini status kepada ${newStatus}...`);
     try {
@@ -552,6 +735,7 @@
       if (res.success) {
         showAlert('success', res.message);
         currentBookings = res.bookings;
+        renderUnitCheckboxes();
         renderLiveTable();
       } else {
         showAlert('danger', res.message);
@@ -572,13 +756,32 @@
     renderLiveTable();
   }
 
+  function printSchedule() {
+    if (!isAdmin) return;
+    const now = new Date().toLocaleString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur' });
+    document.getElementById('printMetaInfo').innerHTML = `
+      <strong>Laporan Rasmi Rekod Tempahan Peranti ICT — SK Sungai Tiram</strong><br>
+      Dicetak oleh: Penyelaras ICT | Tarikh &amp; Masa Cetakan: ${escapeHtml(now)}
+    `;
+    window.print();
+  }
+
   function showAlert(type, msg) {
     document.getElementById('alertBox').innerHTML = `
       <div class="alert alert-${type} alert-dismissible fade show rounded-3 small" role="alert">
-        ${msg}
+        ${escapeHtml(msg)}
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
       </div>
     `;
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 </script>
 
