@@ -72,7 +72,6 @@
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
 
-    /* Kalendar Live Bulanan */
     .calendar-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -146,7 +145,6 @@
       margin-top: 2px;
     }
 
-    /* Kotak Pemilihan Unit & Jumlah */
     .multi-device-box {
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
@@ -376,7 +374,7 @@
         <div class="bg-info bg-opacity-10 text-info p-2 rounded-3 fw-bold">🗓️</div>
         <div>
           <h5 class="fw-bold mb-0">Kalendar Live Tempahan &amp; Penggunaan Unit</h5>
-          <small class="text-muted">Klik mana-mana tarikh untuk melihat masa dibooking &amp; jumlah unit digunakan</small>
+          <small class="text-muted">Klik mana-mana tarikh untuk melihat masa dibooking, lokasi &amp; jumlah unit digunakan</small>
         </div>
       </div>
 
@@ -458,7 +456,6 @@
             </div>
           </div>
 
-          <!-- PILIHAN JUMLAH UNIT YANG TERSEDIA -->
           <div class="mb-3">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <label class="form-label fw-semibold small mb-0">Unit Tersedia &amp; Jumlah Dipinjam</label>
@@ -481,7 +478,8 @@
 
           <div class="mb-3">
             <label class="form-label fw-semibold small">Kelas / Lokasi Penggunaan</label>
-            <input type="text" class="form-control" id="kelasLokasi" placeholder="Contoh: 4 Ibnu Sina / Dewan Terbuka" required>
+            <input type="text" class="form-control" id="kelasLokasi" placeholder="Contoh: 4 Ibnu Sina / Dewan Terbuka" required oninput="checkLocationConflictHint()">
+            <div class="form-text small text-danger d-none" id="locationConflictHint"></div>
           </div>
 
           <div class="mb-4">
@@ -728,9 +726,8 @@
   let adminCreds = { username: '', password: '' };
 
   let calYear = new Date().getFullYear();
-  let calMonth = new Date().getMonth(); // 0 - 11
+  let calMonth = new Date().getMonth();
   let selectedCalendarDate = new Date().toISOString().split('T')[0];
-  let editingOriginalUnits = [];
 
   window.onload = function() {
     const todayStr = new Date().toISOString().split('T')[0];
@@ -760,6 +757,7 @@
       renderCalendar();
       renderSelectedDateDetails(selectedCalendarDate);
       renderMultiDeviceCheckboxes();
+      checkLocationConflictHint();
       renderLiveTable();
     } catch (error) {
       showAlert('danger', 'Gagal menyambung ke pangkalan data. Pastikan tetapan Apps Script adalah "Anyone".');
@@ -792,7 +790,6 @@
     document.getElementById('editNoTel').value = found ? found.tel : '';
   }
 
-  // KALENDAR LIVE: PAPAR TARIKH, MASA DIBOOKING & JUMLAH UNIT DIGUNAKAN
   function changeCalendarMonth(delta) {
     calMonth += delta;
     if (calMonth < 0) {
@@ -813,7 +810,6 @@
     const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
     const todayIso = new Date().toISOString().split('T')[0];
 
-    // Kira jumlah unit aktif (bukan Ditolak) mengikut tarikh
     const usageByDate = new Map();
     currentBookings.forEach(b => {
       if (b.status === 'Ditolak') return;
@@ -856,6 +852,7 @@
     renderCalendar();
     renderSelectedDateDetails(isoDate);
     renderMultiDeviceCheckboxes();
+    checkLocationConflictHint();
   }
 
   function renderSelectedDateDetails(isoDate) {
@@ -886,7 +883,6 @@
     `).join('');
   }
 
-  // PEMILIHAN UNIT & SEBARANG JUMLAH UNIT TERSEDIA
   function getOccupiedMap(tarikh, mula, tamat, excludeBookingId = null) {
     const occupiedMap = new Map();
     if (!tarikh || !mula || !tamat || mula >= tamat) return occupiedMap;
@@ -910,6 +906,35 @@
     return occupiedMap;
   }
 
+  function findLocationConflict(tarikh, mula, tamat, lokasi, excludeBookingId = null) {
+    const normLoc = String(lokasi || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    if (!normLoc || !tarikh || !mula || !tamat || mula >= tamat) return null;
+
+    return currentBookings.find(b => {
+      if (excludeBookingId && b.id === excludeBookingId) return false;
+      if (b.status === 'Ditolak' || b.status === 'Selesai & Dipulangkan') return false;
+      const existingLoc = String(b.kelas || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      return b.tarikh === tarikh && existingLoc === normLoc && (mula < b.masaTamat && tamat > b.masaMula);
+    }) || null;
+  }
+
+  function checkLocationConflictHint() {
+    const tarikh = document.getElementById('tarikhGuna').value;
+    const mula = document.getElementById('masaMula').value;
+    const tamat = document.getElementById('masaTamat').value;
+    const lokasi = document.getElementById('kelasLokasi').value;
+    const hintEl = document.getElementById('locationConflictHint');
+
+    const conflict = findLocationConflict(tarikh, mula, tamat, lokasi);
+    if (conflict) {
+      hintEl.textContent = `⚠️ Lokasi "${conflict.kelas}" sudah ditempah oleh ${conflict.namaGuru} (${conflict.masaMula} - ${conflict.masaTamat}).`;
+      hintEl.classList.remove('d-none');
+    } else {
+      hintEl.textContent = '';
+      hintEl.classList.add('d-none');
+    }
+  }
+
   function onBookingTimeOrDateChange() {
     const d = document.getElementById('tarikhGuna').value;
     if (d) {
@@ -923,6 +948,7 @@
       renderSelectedDateDetails(d);
     }
     renderMultiDeviceCheckboxes();
+    checkLocationConflictHint();
   }
 
   function renderMultiDeviceCheckboxes(preselectedUnits = null) {
@@ -949,7 +975,7 @@
         if (!isOccupied) totalAvailable += 1;
         const checked = !isOccupied && Array.isArray(preselectedUnits) && preselectedUnits.includes(unit) ? 'checked' : '';
         return `
-          <label class="unit-check-item ${isOccupied ? 'occupied-item' : ''}" title="${isOccupied ? 'Sedang ditempah pada slot ini' : 'Tersedia'}">
+          <label class="unit-check-item ${isOccupied ? 'occupied-item' : ''}" title="${isOccupied ? 'Sudah ditempah pada slot ini' : 'Tersedia'}">
             <input type="checkbox" class="form-check-input unit-checkbox m-0"
                    data-peranti="${escapeHtml(p.nama)}"
                    data-unit="${escapeHtml(unit)}"
@@ -986,8 +1012,12 @@
   function applyDesiredUnitCount() {
     const desired = Math.max(0, Number(document.getElementById('desiredUnitCount').value) || 0);
     const availableCheckboxes = Array.from(document.querySelectorAll('.unit-checkbox:not(:disabled)'));
-    const capped = Math.min(desired, availableCheckboxes.length);
 
+    if (desired > availableCheckboxes.length) {
+      showAlert('danger', `Unit tidak mencukupi! Hanya ${availableCheckboxes.length} unit tersedia pada slot masa ini kerana sebahagian unit sudah dibooking.`);
+    }
+
+    const capped = Math.min(desired, availableCheckboxes.length);
     availableCheckboxes.forEach((cb, idx) => {
       cb.checked = idx < capped;
     });
@@ -1096,6 +1126,11 @@
             <button type="button" class="btn btn-outline-danger" title="Tolak" onclick="updateBookingStatus('${escapeJs(b.id)}', 'Ditolak')">✖</button>
           </div>
         `);
+        buttons.push(`
+          <button type="button" class="btn btn-danger btn-pill-sm" title="Padam tempahan (Semua Penyelaras ICT)" onclick="deleteBookingRecord('${escapeJs(b.id)}')">
+            🗑️ Padam
+          </button>
+        `);
       }
 
       const actionHtml = buttons.length > 0
@@ -1124,7 +1159,42 @@
     });
   }
 
-  // BUKA MODAL EDIT TEMPAHAN GURU
+  async function deleteBookingRecord(idTempahan) {
+    if (!isAdmin) return;
+    if (!confirm(`Adakah anda pasti mahu memadamkan tempahan ${idTempahan}? Tindakan ini tidak boleh diundurkan.`)) return;
+
+    toggleLoader(true, `Memadamkan tempahan ${idTempahan}...`);
+    try {
+      const response = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'deleteBooking',
+          username: adminCreds.username,
+          password: adminCreds.password,
+          idTempahan
+        })
+      });
+      const res = await response.json();
+
+      if (res.success) {
+        showAlert('success', res.message);
+        currentBookings = res.bookings;
+        renderCalendar();
+        renderSelectedDateDetails(selectedCalendarDate);
+        renderMultiDeviceCheckboxes();
+        checkLocationConflictHint();
+        renderLiveTable();
+      } else {
+        showAlert('danger', res.message);
+      }
+    } catch (err) {
+      showAlert('danger', 'Gagal memadamkan tempahan.');
+    } finally {
+      toggleLoader(false);
+    }
+  }
+
   function openEditBookingModal(idTempahan) {
     const booking = currentBookings.find(b => b.id === idTempahan);
     if (!booking) return;
@@ -1141,12 +1211,12 @@
     document.getElementById('editKelasLokasi').value = booking.kelas;
     document.getElementById('editTujuan').value = booking.tujuan || 'PdP dalam kelas';
 
-    editingOriginalUnits = String(booking.noPeranti || '')
+    const originalUnits = String(booking.noPeranti || '')
       .split(',')
       .map(u => u.includes(':') ? u.split(':').pop().trim() : u.trim())
       .filter(Boolean);
 
-    renderEditDeviceCheckboxes(editingOriginalUnits);
+    renderEditDeviceCheckboxes(originalUnits);
     const modal = new bootstrap.Modal(document.getElementById('editBookingModal'));
     modal.show();
   }
@@ -1203,11 +1273,19 @@
   document.getElementById('editBookingForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     const idTempahan = document.getElementById('editBookingId').value;
+    const tarikhGuna = document.getElementById('editTarikhGuna').value;
     const masaMula = document.getElementById('editMasaMula').value;
     const masaTamat = document.getElementById('editMasaTamat').value;
+    const kelasLokasi = document.getElementById('editKelasLokasi').value;
 
     if (masaMula >= masaTamat) {
       document.getElementById('editModalAlert').innerHTML = '<div class="alert alert-danger py-2 small">Masa Tamat mestilah selepas Masa Mula.</div>';
+      return;
+    }
+
+    const locConflict = findLocationConflict(tarikhGuna, masaMula, masaTamat, kelasLokasi, idTempahan);
+    if (locConflict) {
+      document.getElementById('editModalAlert').innerHTML = `<div class="alert alert-danger py-2 small">Tempahan tidak dapat dikemaskini kerana lokasi "${escapeHtml(kelasLokasi)}" sudah ditempah oleh ${escapeHtml(locConflict.namaGuru)} (${escapeHtml(locConflict.masaMula)} - ${escapeHtml(locConflict.masaTamat)}).</div>`;
       return;
     }
 
@@ -1227,12 +1305,12 @@
       namaGuru: document.getElementById('editNamaGuru').value,
       emailGuru: document.getElementById('editEmailGuru').value,
       noTel: document.getElementById('editNoTel').value,
-      tarikhGuna: document.getElementById('editTarikhGuna').value,
+      tarikhGuna: tarikhGuna,
       masaMula: masaMula,
       masaTamat: masaTamat,
       items: items,
       kuantiti: items.length,
-      kelasLokasi: document.getElementById('editKelasLokasi').value,
+      kelasLokasi: kelasLokasi,
       tujuan: document.getElementById('editTujuan').value
     };
 
@@ -1255,6 +1333,7 @@
         renderCalendar();
         renderSelectedDateDetails(selectedCalendarDate);
         renderMultiDeviceCheckboxes();
+        checkLocationConflictHint();
         renderLiveTable();
       } else {
         document.getElementById('editModalAlert').innerHTML = `<div class="alert alert-danger py-2 small">${escapeHtml(res.message)}</div>`;
@@ -1266,11 +1345,12 @@
     }
   });
 
-  // HANTAR TEMPAHAN BAHARU
   document.getElementById('bookingForm').addEventListener('submit', async function(e) {
     e.preventDefault();
+    const tarikhGuna = document.getElementById('tarikhGuna').value;
     const masaMula = document.getElementById('masaMula').value;
     const masaTamat = document.getElementById('masaTamat').value;
+    const kelasLokasi = document.getElementById('kelasLokasi').value;
     const selectedItems = getCheckedItems();
 
     if (masaMula >= masaTamat) {
@@ -1283,20 +1363,26 @@
       return;
     }
 
+    const locConflict = findLocationConflict(tarikhGuna, masaMula, masaTamat, kelasLokasi);
+    if (locConflict) {
+      showAlert('danger', `Tempahan tidak dapat ditempah kerana lokasi "${kelasLokasi}" sudah dibooking oleh ${locConflict.namaGuru} (${locConflict.masaMula} - ${locConflict.masaTamat}).`);
+      return;
+    }
+
     const formObj = {
       namaGuru: document.getElementById('namaGuru').value,
       emailGuru: document.getElementById('emailGuru').value,
       noTel: document.getElementById('noTel').value,
       items: selectedItems,
       kuantiti: selectedItems.length,
-      tarikhGuna: document.getElementById('tarikhGuna').value,
+      tarikhGuna: tarikhGuna,
       masaMula: masaMula,
       masaTamat: masaTamat,
-      kelasLokasi: document.getElementById('kelasLokasi').value,
+      kelasLokasi: kelasLokasi,
       tujuan: document.getElementById('tujuan').value
     };
 
-    toggleLoader(true, 'Menghantar tempahan & notifikasi...');
+    toggleLoader(true, 'Menyemak ketersediaan & menghantar tempahan...');
     try {
       const response = await fetch(SCRIPT_URL, {
         method: 'POST',
@@ -1314,6 +1400,7 @@
         renderCalendar();
         renderSelectedDateDetails(keepDate);
         renderMultiDeviceCheckboxes();
+        checkLocationConflictHint();
         renderLiveTable();
       } else {
         showAlert('danger', res.message);
@@ -1343,6 +1430,7 @@
         renderCalendar();
         renderSelectedDateDetails(selectedCalendarDate);
         renderMultiDeviceCheckboxes();
+        checkLocationConflictHint();
         renderLiveTable();
       } else {
         showAlert('danger', res.message);
@@ -1381,7 +1469,7 @@
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div>
               <span class="fw-bold text-dark">🛠️ Mod ${escapeHtml(activeAdminName)} Aktif:</span>
-              <span class="text-muted small ms-1">Luluskan/tolak permohonan atau buka laman cetak laporan bulanan.</span>
+              <span class="text-muted small ms-1">Luluskan, tolak, padam tempahan atau cetak laporan bulanan.</span>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2">
               <button type="button" class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold" onclick="openMonthlyPrintModal()">
@@ -1431,6 +1519,7 @@
         renderCalendar();
         renderSelectedDateDetails(selectedCalendarDate);
         renderMultiDeviceCheckboxes();
+        checkLocationConflictHint();
         renderLiveTable();
       } else {
         showAlert('danger', res.message);
@@ -1452,7 +1541,6 @@
     renderLiveTable();
   }
 
-  // CETAK MENGIKUT BULAN (PENYELARAS ICT)
   function openMonthlyPrintModal() {
     if (!isAdmin) return;
 
