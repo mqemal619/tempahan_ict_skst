@@ -30,7 +30,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Header Rasmi */
     .school-header {
       background: linear-gradient(90deg, rgba(10, 25, 52, 0.90) 0%, rgba(15, 41, 74, 0.78) 55%, rgba(10, 25, 52, 0.92) 100%),
                   url('header-ict.jpg') center / cover no-repeat;
@@ -73,35 +72,125 @@
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
 
-    /* Grid Checkbox Nombor Peranti */
-    .unit-grid {
+    /* Kalendar Live Bulanan */
+    .calendar-weekdays {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .cal-day {
+      min-height: 58px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 5px 6px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .cal-day:hover:not(.cal-empty) {
+      border-color: var(--primary-blue);
+      background: #eff6ff;
+    }
+
+    .cal-day.cal-empty {
+      background: #f8fafc;
+      border-style: dashed;
+      cursor: default;
+      opacity: 0.5;
+    }
+
+    .cal-day.cal-selected {
+      border: 2px solid var(--primary-blue);
+      background: #dbeafe;
+    }
+
+    .cal-day.cal-today .cal-day-num {
+      background: var(--primary-navy);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 1px 6px;
+    }
+
+    .cal-day-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f172a;
+      align-self: flex-start;
+    }
+
+    .cal-usage-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: #fef3c7;
+      color: #92400e;
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+
+    /* Kotak Pemilihan Unit & Jumlah */
+    .multi-device-box {
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
       padding: 12px;
-      max-height: 180px;
+      max-height: 250px;
       overflow-y: auto;
+    }
+
+    .device-group-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .device-group-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
     }
 
     .unit-check-item {
       display: flex;
       align-items: center;
       gap: 6px;
-      background: #ffffff;
+      background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 0.78rem;
+      padding: 5px 8px;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s ease;
     }
 
-    .unit-check-item:hover {
+    .unit-check-item:hover:not(.occupied-item) {
       border-color: var(--primary-blue);
       background: #eff6ff;
     }
@@ -109,6 +198,12 @@
     .unit-check-item input:checked + span {
       color: var(--primary-blue);
       font-weight: 700;
+    }
+
+    .occupied-item {
+      opacity: 0.48;
+      background: #f1f5f9;
+      cursor: not-allowed;
     }
 
     .form-control, .form-select {
@@ -132,21 +227,20 @@
       box-shadow: 0 8px 18px rgba(29, 78, 216, 0.28);
     }
 
-    /* Jadual Kemas & Tidak Berterabur */
     .live-table th {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       color: #475569;
       background-color: #f8fafc;
       white-space: nowrap;
-      padding: 12px 10px;
+      padding: 11px 9px;
     }
 
     .live-table td {
-      padding: 12px 10px;
+      padding: 11px 9px;
       vertical-align: middle;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     .time-badge {
@@ -157,7 +251,7 @@
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
       color: #334155;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       white-space: nowrap;
     }
@@ -165,7 +259,7 @@
     .status-pill {
       padding: 5px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       display: inline-block;
       white-space: nowrap;
@@ -179,15 +273,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: nowrap;
     }
 
-    .btn-return-pill {
+    .btn-pill-sm {
       white-space: nowrap;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
     }
 
@@ -209,7 +303,6 @@
       border-radius: 14px;
     }
 
-    /* Mod Cetakan Khas (Hanya Cetak Laporan Bulanan) */
     .print-report-area {
       display: none;
     }
@@ -268,38 +361,63 @@
 
     <div class="mt-auto pt-1">
       <h1 class="h2 fw-extrabold school-title mb-1">SEKOLAH KEBANGSAAN SUNGAI TIRAM</h1>
-      <p class="mb-0 text-light opacity-90 small">Sistem Tempahan &amp; Semakan Live Peranti ICT (Laptop &amp; iPad)</p>
+      <p class="mb-0 text-light opacity-90 small">Sistem Tempahan, Kalendar Live &amp; Pemulangan Peranti ICT (Laptop &amp; iPad)</p>
     </div>
   </div>
 </header>
 
-<!-- KANDUNGAN UTAMA -->
-<div class="container mb-5 main-container">
-  <!-- Panel Kawalan Penyelaras ICT -->
-  <div id="adminActiveBar" class="admin-banner p-3 mb-4 d-none fade-in-up">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <div>
-        <span class="fw-bold text-dark">🛠️ Mod Penyelaras ICT Aktif:</span>
-        <span class="text-muted small ms-1">Luluskan/tolak permohonan atau buka laman cetak laporan bulanan.</span>
+<div class="container mb-5">
+  <div id="adminActiveBar" class="admin-banner p-3 mb-4 d-none fade-in-up"></div>
+
+  <!-- KALENDAR LIVE TARIKH, MASA & JUMLAH UNIT DIGUNAKAN -->
+  <div class="custom-card p-4 mb-4 fade-in-up">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div class="d-flex align-items-center gap-2">
+        <div class="bg-info bg-opacity-10 text-info p-2 rounded-3 fw-bold">🗓️</div>
+        <div>
+          <h5 class="fw-bold mb-0">Kalendar Live Tempahan &amp; Penggunaan Unit</h5>
+          <small class="text-muted">Klik mana-mana tarikh untuk melihat masa dibooking &amp; jumlah unit digunakan</small>
+        </div>
       </div>
-      <div class="d-flex flex-wrap align-items-center gap-2">
-        <button type="button" class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold" onclick="openMonthlyPrintModal()">
-          🖨️ Laman Cetak Mengikut Bulan
-        </button>
-        <span class="badge bg-warning text-dark">Penyelaras ICT</span>
+
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="changeCalendarMonth(-1)">◀ Bulan Lalu</button>
+        <span class="fw-bold px-2" id="calendarMonthTitle">-</span>
+        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="changeCalendarMonth(1)">Bulan Depan ▶</button>
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-7">
+        <div class="calendar-weekdays">
+          <div>AHAD</div><div>ISNIN</div><div>SELASA</div><div>RABU</div><div>KHAMIS</div><div>JUMAAT</div><div>SABTU</div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="p-3 rounded-3 bg-light border h-100">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="fw-bold text-primary mb-0" id="selectedDateTitle">Butiran Tarikh Dipilih</h6>
+            <span class="badge bg-primary" id="selectedDateTotalUnits">0 unit</span>
+          </div>
+          <div id="selectedDateSlotList" class="small text-muted">
+            Pilih satu tarikh pada kalendar untuk melihat slot masa &amp; jumlah unit yang digunakan.
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="row g-4 align-items-start">
-    <!-- BORANG TEMPAHAN -->
+    <!-- BORANG TEMPAHAN BAHARU -->
     <div class="col-lg-5 fade-in-up">
       <div class="custom-card p-4">
         <div class="d-flex align-items-center gap-2 mb-3">
           <div class="bg-primary bg-opacity-10 text-primary p-2 rounded-3 fw-bold">📝</div>
           <div>
             <h5 class="fw-bold mb-0">Borang Tempahan Peranti</h5>
-            <small class="text-muted">Tick nombor unit peranti yang dipinjam</small>
+            <small class="text-muted">Pilih mana-mana jumlah unit yang tersedia</small>
           </div>
         </div>
 
@@ -325,37 +443,40 @@
           </div>
 
           <div class="mb-3">
-            <label class="form-label fw-semibold small">Pilih Peranti / Set</label>
-            <select class="form-select" id="peranti" required onchange="renderUnitCheckboxes()">
-              <option value="">-- Memuatkan senarai peranti... --</option>
-            </select>
-          </div>
-
-          <div class="mb-3">
-            <div class="d-flex justify-content-between align-items-center mb-1">
-              <label class="form-label fw-semibold small mb-0">Nombor Peranti (Tick Unit)</label>
-              <span class="badge bg-primary bg-opacity-10 text-primary" id="selectedCountBadge">0 unit dipilih</span>
-            </div>
-            <div class="unit-grid" id="unitCheckboxContainer">
-              <div class="text-muted small fst-italic" style="grid-column: 1 / -1;">Sila pilih jenis peranti dahulu untuk memaparkan nombor unit.</div>
-            </div>
-            <input type="hidden" id="kuantiti" value="0">
-          </div>
-
-          <div class="mb-3">
             <label class="form-label fw-semibold small">Tarikh Penggunaan</label>
-            <input type="date" class="form-control" id="tarikhGuna" required onchange="renderUnitCheckboxes()">
+            <input type="date" class="form-control" id="tarikhGuna" required onchange="onBookingTimeOrDateChange()">
           </div>
 
           <div class="row g-2 mb-3">
             <div class="col-6">
               <label class="form-label fw-semibold small">Masa Mula</label>
-              <input type="time" class="form-control" id="masaMula" required onchange="renderUnitCheckboxes()">
+              <input type="time" class="form-control" id="masaMula" required onchange="onBookingTimeOrDateChange()">
             </div>
             <div class="col-6">
               <label class="form-label fw-semibold small">Masa Tamat</label>
-              <input type="time" class="form-control" id="masaTamat" required onchange="renderUnitCheckboxes()">
+              <input type="time" class="form-control" id="masaTamat" required onchange="onBookingTimeOrDateChange()">
             </div>
+          </div>
+
+          <!-- PILIHAN JUMLAH UNIT YANG TERSEDIA -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label fw-semibold small mb-0">Unit Tersedia &amp; Jumlah Dipinjam</label>
+              <span class="badge bg-success bg-opacity-10 text-success" id="availableCountBadge">0 tersedia</span>
+            </div>
+
+            <div class="input-group input-group-sm mb-2">
+              <span class="input-group-text fw-semibold">Jumlah Unit</span>
+              <input type="number" class="form-control" id="desiredUnitCount" min="0" value="0" placeholder="Masukkan jumlah" onchange="applyDesiredUnitCount()">
+              <button type="button" class="btn btn-outline-primary fw-semibold" onclick="selectAllAvailableUnits()">Pilih Semua Tersedia</button>
+              <button type="button" class="btn btn-outline-secondary" onclick="clearAllUnits()">Kosong</button>
+            </div>
+
+            <div class="multi-device-box" id="multiDeviceContainer">
+              <div class="text-muted small py-2 text-center">Memuatkan senarai set &amp; nombor unit...</div>
+            </div>
+            <div class="form-text small text-muted" id="selectedSummaryText">Tiada unit dipilih.</div>
+            <input type="hidden" id="kuantiti" value="0">
           </div>
 
           <div class="mb-3">
@@ -380,15 +501,15 @@
       </div>
     </div>
 
-    <!-- JADUAL LIVE -->
+    <!-- JADUAL LIVE & EDIT TEMPAHAN -->
     <div class="col-lg-7 fade-in-up" style="animation-delay: 0.08s;">
       <div class="custom-card p-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
           <div class="d-flex align-items-center gap-2">
-            <div class="bg-success bg-opacity-10 text-success p-2 rounded-3 fw-bold">📅</div>
+            <div class="bg-success bg-opacity-10 text-success p-2 rounded-3 fw-bold">📋</div>
             <div>
-              <h5 class="fw-bold mb-0">Jadual Tempahan &amp; Keberadaan Peranti (Live)</h5>
-              <small class="text-muted">Tandakan "Dipulangkan" selepas selesai menggunakan peranti</small>
+              <h5 class="fw-bold mb-0">Senarai Tempahan &amp; Kemaskini (Live)</h5>
+              <small class="text-muted">Tekan ✏️ Edit jika tersilap tempah atau 📦 Dipulangkan selepas guna</small>
             </div>
           </div>
           <button class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold" onclick="loadData()">
@@ -401,7 +522,7 @@
             <thead>
               <tr>
                 <th>Tarikh &amp; Masa</th>
-                <th>Peranti &amp; No. Unit</th>
+                <th>Peranti &amp; Unit</th>
                 <th>Peminjam &amp; Lokasi</th>
                 <th>Status</th>
                 <th class="text-end">Tindakan</th>
@@ -412,6 +533,89 @@
             </tbody>
           </table>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDIT TEMPAHAN GURU -->
+<div class="modal fade" id="editBookingModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header bg-light border-bottom">
+        <div>
+          <h5 class="modal-title fw-bold mb-0">✏️ Edit Tempahan Peranti (<span id="editBookingIdLabel"></span>)</h5>
+          <small class="text-muted">Betulkan tarikh, masa, jumlah/unit peranti atau lokasi yang tersilap tempah</small>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <div id="editModalAlert"></div>
+        <form id="editBookingForm">
+          <input type="hidden" id="editBookingId">
+
+          <div class="row g-2 mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small">Nama Guru / Pemohon</label>
+              <select class="form-select" id="editNamaGuru" required onchange="autoFillEditGuru()">
+                <option value="">-- Pilih Nama Guru --</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small text-muted mb-1">E-mel DELIMa</label>
+              <input type="email" class="form-control form-control-sm bg-light" id="editEmailGuru" readonly>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small text-muted mb-1">No. Telefon</label>
+              <input type="text" class="form-control form-control-sm bg-light" id="editNoTel" readonly>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-md-4">
+              <label class="form-label fw-semibold small">Tarikh Penggunaan</label>
+              <input type="date" class="form-control" id="editTarikhGuna" required onchange="renderEditDeviceCheckboxes()">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold small">Masa Mula</label>
+              <input type="time" class="form-control" id="editMasaMula" required onchange="renderEditDeviceCheckboxes()">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold small">Masa Tamat</label>
+              <input type="time" class="form-control" id="editMasaTamat" required onchange="renderEditDeviceCheckboxes()">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label fw-semibold small mb-0">Kemaskini Unit Peranti Dipinjam</label>
+              <span class="badge bg-primary" id="editSelectedCountBadge">0 unit dipilih</span>
+            </div>
+            <div class="multi-device-box" id="editDeviceContainer"></div>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small">Kelas / Lokasi Penggunaan</label>
+              <input type="text" class="form-control" id="editKelasLokasi" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small">Tujuan Penggunaan</label>
+              <select class="form-select" id="editTujuan" required>
+                <option value="PdP dalam kelas">PdP dalam kelas</option>
+                <option value="Pentaksiran / Ujian">Pentaksiran / Ujian</option>
+                <option value="Bengkel / Mesyuarat">Bengkel / Mesyuarat</option>
+                <option value="Program Rasmi Sekolah">Program Rasmi Sekolah</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-secondary rounded-3" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary fw-bold rounded-3 px-4">💾 Simpan Perubahan</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -430,7 +634,7 @@
         <form id="adminLoginForm">
           <div class="mb-3">
             <label class="form-label small fw-semibold">Nama Pengguna (Username)</label>
-            <input type="text" class="form-control" id="adminUser" placeholder="adminict" required>
+            <input type="text" class="form-control" id="adminUser" placeholder="adminict1" required>
           </div>
           <div class="mb-3">
             <label class="form-label small fw-semibold">Kata Laluan (Password)</label>
@@ -443,7 +647,7 @@
   </div>
 </div>
 
-<!-- LAMAN / MODAL CETAK MENGIKUT BULAN UNTUK PENYELARAS ICT -->
+<!-- LAMAN / MODAL CETAK MENGIKUT BULAN -->
 <div class="modal fade" id="monthlyPrintModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-xl modal-dialog-scrollable">
     <div class="modal-content border-0 rounded-4 shadow">
@@ -504,7 +708,6 @@
   </div>
 </div>
 
-<!-- KANDUNGAN KHAS KETIKA MENCETAK BULAN -->
 <div class="print-report-area" id="printReportArea"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -521,10 +724,19 @@
   let perantiData = [];
   let currentBookings = [];
   let isAdmin = false;
+  let activeAdminName = '';
   let adminCreds = { username: '', password: '' };
 
+  let calYear = new Date().getFullYear();
+  let calMonth = new Date().getMonth(); // 0 - 11
+  let selectedCalendarDate = new Date().toISOString().split('T')[0];
+  let editingOriginalUnits = [];
+
   window.onload = function() {
-    document.getElementById('tarikhGuna').min = new Date().toISOString().split('T')[0];
+    const todayStr = new Date().toISOString().split('T')[0];
+    document.getElementById('tarikhGuna').min = todayStr;
+    document.getElementById('tarikhGuna').value = todayStr;
+    selectedCalendarDate = todayStr;
     loadData();
   };
 
@@ -540,27 +752,30 @@
       const data = await response.json();
 
       guruData = data.guru || [];
-      const guruSelect = document.getElementById('namaGuru');
-      guruSelect.innerHTML = '<option value="">-- Sila Pilih Nama Anda --</option>';
-      guruData.forEach(g => {
-        guruSelect.innerHTML += `<option value="${escapeHtml(g.nama)}">${escapeHtml(g.nama)}</option>`;
-      });
+      populateGuruDropdowns();
 
       perantiData = data.peranti || [];
-      const perantiSelect = document.getElementById('peranti');
-      perantiSelect.innerHTML = '<option value="">-- Sila Pilih Peranti --</option>';
-      perantiData.forEach(p => {
-        perantiSelect.innerHTML += `<option value="${escapeHtml(p.nama)}">${escapeHtml(p.nama)} (${p.units.length} unit)</option>`;
-      });
-
       currentBookings = data.tempahan || [];
-      renderUnitCheckboxes();
+
+      renderCalendar();
+      renderSelectedDateDetails(selectedCalendarDate);
+      renderMultiDeviceCheckboxes();
       renderLiveTable();
     } catch (error) {
       showAlert('danger', 'Gagal menyambung ke pangkalan data. Pastikan tetapan Apps Script adalah "Anyone".');
     } finally {
       toggleLoader(false);
     }
+  }
+
+  function populateGuruDropdowns() {
+    const mainSelect = document.getElementById('namaGuru');
+    const editSelect = document.getElementById('editNamaGuru');
+    const optionsHtml = '<option value="">-- Sila Pilih Nama Guru --</option>' +
+      guruData.map(g => `<option value="${escapeHtml(g.nama)}">${escapeHtml(g.nama)}</option>`).join('');
+
+    mainSelect.innerHTML = optionsHtml;
+    editSelect.innerHTML = optionsHtml;
   }
 
   function autoFillGuru() {
@@ -570,59 +785,268 @@
     document.getElementById('noTel').value = found ? found.tel : '';
   }
 
-  function getOccupiedUnits(perantiNama, tarikh, mula, tamat) {
-    const occupied = new Set();
-    if (!perantiNama || !tarikh || !mula || !tamat || mula >= tamat) return occupied;
-
-    currentBookings.forEach(b => {
-      if (b.status === 'Ditolak' || b.status === 'Selesai & Dipulangkan') return;
-      if (b.peranti === perantiNama && b.tarikh === tarikh) {
-        if (mula < b.masaTamat && tamat > b.masaMula) {
-          String(b.noPeranti || '').split(',').map(u => u.trim()).filter(Boolean).forEach(u => occupied.add(u));
-        }
-      }
-    });
-    return occupied;
+  function autoFillEditGuru() {
+    const selectedName = document.getElementById('editNamaGuru').value;
+    const found = guruData.find(g => g.nama === selectedName);
+    document.getElementById('editEmailGuru').value = found ? found.email : '';
+    document.getElementById('editNoTel').value = found ? found.tel : '';
   }
 
-  function renderUnitCheckboxes() {
-    const container = document.getElementById('unitCheckboxContainer');
-    const selectedPerantiName = document.getElementById('peranti').value;
+  // KALENDAR LIVE: PAPAR TARIKH, MASA DIBOOKING & JUMLAH UNIT DIGUNAKAN
+  function changeCalendarMonth(delta) {
+    calMonth += delta;
+    if (calMonth < 0) {
+      calMonth = 11;
+      calYear -= 1;
+    } else if (calMonth > 11) {
+      calMonth = 0;
+      calYear += 1;
+    }
+    renderCalendar();
+  }
+
+  function renderCalendar() {
+    const monthKey = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+    document.getElementById('calendarMonthTitle').innerText = `${BULAN_MELAYU[String(calMonth + 1).padStart(2, '0')]} ${calYear}`;
+
+    const firstDayOfWeek = new Date(calYear, calMonth, 1).getDay();
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    const todayIso = new Date().toISOString().split('T')[0];
+
+    // Kira jumlah unit aktif (bukan Ditolak) mengikut tarikh
+    const usageByDate = new Map();
+    currentBookings.forEach(b => {
+      if (b.status === 'Ditolak') return;
+      if (!b.tarikh) return;
+      const prev = usageByDate.get(b.tarikh) || { units: 0, slots: 0 };
+      prev.units += Number(b.kuantiti) || 0;
+      prev.slots += 1;
+      usageByDate.set(b.tarikh, prev);
+    });
+
+    const cells = [];
+    for (let i = 0; i < firstDayOfWeek; i++) {
+      cells.push('<div class="cal-day cal-empty"></div>');
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${monthKey}-${String(d).padStart(2, '0')}`;
+      const info = usageByDate.get(iso);
+      const isSelected = iso === selectedCalendarDate;
+      const isToday = iso === todayIso;
+
+      const tagHtml = info
+        ? `<span class="cal-usage-tag">${info.units} unit • ${info.slots} slot</span>`
+        : '';
+
+      cells.push(`
+        <button type="button" class="cal-day ${isSelected ? 'cal-selected' : ''} ${isToday ? 'cal-today' : ''}" onclick="selectCalendarDate('${iso}')">
+          <span class="cal-day-num">${d}</span>
+          ${tagHtml}
+        </button>
+      `);
+    }
+
+    document.getElementById('calendarGrid').innerHTML = cells.join('');
+  }
+
+  function selectCalendarDate(isoDate) {
+    selectedCalendarDate = isoDate;
+    document.getElementById('tarikhGuna').value = isoDate;
+    renderCalendar();
+    renderSelectedDateDetails(isoDate);
+    renderMultiDeviceCheckboxes();
+  }
+
+  function renderSelectedDateDetails(isoDate) {
+    const parts = isoDate ? isoDate.split('-') : [];
+    const formatted = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : isoDate;
+    document.getElementById('selectedDateTitle').innerText = `Tarikh: ${formatted}`;
+
+    const dayBookings = currentBookings.filter(b => b.tarikh === isoDate && b.status !== 'Ditolak');
+    const totalUnits = dayBookings.reduce((sum, b) => sum + (Number(b.kuantiti) || 0), 0);
+    document.getElementById('selectedDateTotalUnits').innerText = `${totalUnits} unit digunakan`;
+
+    const listEl = document.getElementById('selectedDateSlotList');
+    if (dayBookings.length === 0) {
+      listEl.innerHTML = '<div class="text-success fw-semibold py-3">✅ Tiada slot ditempah pada tarikh ini. Semua unit peranti tersedia.</div>';
+      return;
+    }
+
+    listEl.innerHTML = dayBookings.map(b => `
+      <div class="p-2 mb-2 bg-white rounded-3 border">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="fw-bold text-dark">⏰ ${escapeHtml(b.masaMula)} - ${escapeHtml(b.masaTamat)}</span>
+          <span class="badge bg-primary">${escapeHtml(b.kuantiti)} unit</span>
+        </div>
+        <div class="fw-semibold text-primary mt-1">${escapeHtml(b.peranti)}</div>
+        <div class="text-secondary">Unit: ${escapeHtml(b.noPeranti)}</div>
+        <div class="text-muted">👤 ${escapeHtml(b.namaGuru)} • 📍 ${escapeHtml(b.kelas)} • <em>${escapeHtml(b.status)}</em></div>
+      </div>
+    `).join('');
+  }
+
+  // PEMILIHAN UNIT & SEBARANG JUMLAH UNIT TERSEDIA
+  function getOccupiedMap(tarikh, mula, tamat, excludeBookingId = null) {
+    const occupiedMap = new Map();
+    if (!tarikh || !mula || !tamat || mula >= tamat) return occupiedMap;
+
+    currentBookings.forEach(b => {
+      if (excludeBookingId && b.id === excludeBookingId) return;
+      if (b.status === 'Ditolak' || b.status === 'Selesai & Dipulangkan') return;
+      if (b.tarikh === tarikh && (mula < b.masaTamat && tamat > b.masaMula)) {
+        const rowPerantiParts = String(b.peranti || '').split(' | ').map(s => s.trim());
+        const rowUnitsParts = String(b.noPeranti || '').split(' | ').map(s => s.trim());
+
+        rowPerantiParts.forEach((pName, idx) => {
+          if (!pName) return;
+          if (!occupiedMap.has(pName)) occupiedMap.set(pName, new Set());
+          const rawSection = rowUnitsParts[idx] || rowUnitsParts[0] || '';
+          const cleanUnitsStr = rawSection.includes(':') ? rawSection.split(':').slice(1).join(':') : rawSection;
+          cleanUnitsStr.split(',').map(u => u.trim()).filter(Boolean).forEach(u => occupiedMap.get(pName).add(u));
+        });
+      }
+    });
+    return occupiedMap;
+  }
+
+  function onBookingTimeOrDateChange() {
+    const d = document.getElementById('tarikhGuna').value;
+    if (d) {
+      selectedCalendarDate = d;
+      const [y, m] = d.split('-').map(Number);
+      if (y && m) {
+        calYear = y;
+        calMonth = m - 1;
+      }
+      renderCalendar();
+      renderSelectedDateDetails(d);
+    }
+    renderMultiDeviceCheckboxes();
+  }
+
+  function renderMultiDeviceCheckboxes(preselectedUnits = null) {
+    const container = document.getElementById('multiDeviceContainer');
     const tarikh = document.getElementById('tarikhGuna').value;
     const mula = document.getElementById('masaMula').value;
     const tamat = document.getElementById('masaTamat').value;
 
-    const foundPeranti = perantiData.find(p => p.nama === selectedPerantiName);
-    if (!foundPeranti) {
-      container.innerHTML = '<div class="text-muted small fst-italic" style="grid-column: 1 / -1;">Sila pilih jenis peranti dahulu untuk memaparkan nombor unit.</div>';
+    if (!perantiData.length) {
+      container.innerHTML = '<div class="text-muted small py-2 text-center">Tiada peranti tersedia direkodkan.</div>';
       updateSelectedUnitCount();
       return;
     }
 
-    const occupiedSet = getOccupiedUnits(selectedPerantiName, tarikh, mula, tamat);
-    container.innerHTML = '';
+    const occupiedMap = getOccupiedMap(tarikh, mula, tamat);
+    let totalAvailable = 0;
 
-    foundPeranti.units.forEach(unit => {
-      const isOccupied = occupiedSet.has(unit);
-      container.innerHTML += `
-        <label class="unit-check-item ${isOccupied ? 'opacity-50 bg-light' : ''}" title="${isOccupied ? 'Sedang ditempah pada waktu ini' : 'Tersedia'}">
-          <input type="checkbox" class="form-check-input unit-checkbox m-0" value="${escapeHtml(unit)}" ${isOccupied ? 'disabled' : ''} onchange="updateSelectedUnitCount()">
-          <span>${escapeHtml(unit)}</span>
-        </label>
+    container.innerHTML = perantiData.map((p, groupIdx) => {
+      const busySet = occupiedMap.get(p.nama) || new Set();
+      const groupId = `device_group_${groupIdx}`;
+
+      const unitsHtml = p.units.map(unit => {
+        const isOccupied = busySet.has(unit);
+        if (!isOccupied) totalAvailable += 1;
+        const checked = !isOccupied && Array.isArray(preselectedUnits) && preselectedUnits.includes(unit) ? 'checked' : '';
+        return `
+          <label class="unit-check-item ${isOccupied ? 'occupied-item' : ''}" title="${isOccupied ? 'Sedang ditempah pada slot ini' : 'Tersedia'}">
+            <input type="checkbox" class="form-check-input unit-checkbox m-0"
+                   data-peranti="${escapeHtml(p.nama)}"
+                   data-unit="${escapeHtml(unit)}"
+                   ${isOccupied ? 'disabled' : ''}
+                   ${checked}
+                   onchange="updateSelectedUnitCount(true)">
+            <span>${escapeHtml(unit)}</span>
+          </label>
+        `;
+      }).join('');
+
+      return `
+        <div class="device-group-card" id="${groupId}">
+          <div class="d-flex justify-content-between align-items-center gap-2">
+            <div>
+              <span class="fw-bold text-primary small">${escapeHtml(p.nama)}</span>
+              <span class="badge bg-light text-dark border ms-1">${escapeHtml(p.kategori || 'Peranti')}</span>
+            </div>
+            <div class="d-flex gap-1">
+              <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2" style="font-size:0.72rem;" onclick="toggleGroupUnits('${groupId}', true)">Pilih Semua</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" style="font-size:0.72rem;" onclick="toggleGroupUnits('${groupId}', false)">Kosong</button>
+            </div>
+          </div>
+          <div class="unit-grid">${unitsHtml}</div>
+        </div>
       `;
+    }).join('');
+
+    document.getElementById('availableCountBadge').innerText = `${totalAvailable} tersedia`;
+    document.getElementById('desiredUnitCount').max = totalAvailable;
+    updateSelectedUnitCount(true);
+  }
+
+  function applyDesiredUnitCount() {
+    const desired = Math.max(0, Number(document.getElementById('desiredUnitCount').value) || 0);
+    const availableCheckboxes = Array.from(document.querySelectorAll('.unit-checkbox:not(:disabled)'));
+    const capped = Math.min(desired, availableCheckboxes.length);
+
+    availableCheckboxes.forEach((cb, idx) => {
+      cb.checked = idx < capped;
+    });
+    updateSelectedUnitCount(true);
+  }
+
+  function selectAllAvailableUnits() {
+    document.querySelectorAll('.unit-checkbox:not(:disabled)').forEach(cb => {
+      cb.checked = true;
+    });
+    updateSelectedUnitCount(true);
+  }
+
+  function clearAllUnits() {
+    document.querySelectorAll('.unit-checkbox:not(:disabled)').forEach(cb => {
+      cb.checked = false;
+    });
+    updateSelectedUnitCount(true);
+  }
+
+  function toggleGroupUnits(groupId, checkState) {
+    const groupEl = document.getElementById(groupId);
+    if (!groupEl) return;
+    groupEl.querySelectorAll('.unit-checkbox:not(:disabled)').forEach(cb => {
+      cb.checked = checkState;
+    });
+    updateSelectedUnitCount(true);
+  }
+
+  function getCheckedItems() {
+    return Array.from(document.querySelectorAll('.unit-checkbox:checked')).map(cb => ({
+      peranti: cb.getAttribute('data-peranti'),
+      unit: cb.getAttribute('data-unit')
+    }));
+  }
+
+  function updateSelectedUnitCount(syncDesiredInput = false) {
+    const items = getCheckedItems();
+    const count = items.length;
+    document.getElementById('kuantiti').value = count;
+    if (syncDesiredInput) {
+      document.getElementById('desiredUnitCount').value = count;
+    }
+
+    const summaryEl = document.getElementById('selectedSummaryText');
+    if (count === 0) {
+      summaryEl.innerText = 'Tiada unit dipilih.';
+      return;
+    }
+
+    const map = new Map();
+    items.forEach(it => {
+      if (!map.has(it.peranti)) map.set(it.peranti, []);
+      map.get(it.peranti).push(it.unit);
     });
 
-    updateSelectedUnitCount();
-  }
-
-  function getCheckedUnits() {
-    return Array.from(document.querySelectorAll('.unit-checkbox:checked')).map(cb => cb.value);
-  }
-
-  function updateSelectedUnitCount() {
-    const count = getCheckedUnits().length;
-    document.getElementById('kuantiti').value = count;
-    document.getElementById('selectedCountBadge').innerText = `${count} unit dipilih`;
+    summaryEl.innerText = `Dipilih (${count} unit): ` + Array.from(map.entries())
+      .map(([p, uList]) => `${p}: ${uList.join(', ')}`)
+      .join(' | ');
   }
 
   function formatMonthLabel(bulanKey) {
@@ -649,10 +1073,17 @@
       if (b.status === 'Ditolak') badgeClass = 'status-rejected';
       if (b.status === 'Selesai & Dipulangkan') badgeClass = 'status-returned';
 
+      const canModify = (b.status !== 'Selesai & Dipulangkan' && b.status !== 'Ditolak');
       const buttons = [];
-      if (b.status !== 'Selesai & Dipulangkan' && b.status !== 'Ditolak') {
+
+      if (canModify) {
         buttons.push(`
-          <button type="button" class="btn btn-outline-primary btn-return-pill" title="Tandakan peranti telah dipulangkan" onclick="markAsReturned('${escapeJs(b.id)}')">
+          <button type="button" class="btn btn-outline-warning btn-pill-sm text-dark" title="Edit tempahan yang tersilap" onclick="openEditBookingModal('${escapeJs(b.id)}')">
+            ✏️ Edit
+          </button>
+        `);
+        buttons.push(`
+          <button type="button" class="btn btn-outline-primary btn-pill-sm" title="Tandakan peranti telah dipulangkan" onclick="markAsReturned('${escapeJs(b.id)}')">
             📦 Dipulangkan
           </button>
         `);
@@ -693,19 +1124,162 @@
     });
   }
 
+  // BUKA MODAL EDIT TEMPAHAN GURU
+  function openEditBookingModal(idTempahan) {
+    const booking = currentBookings.find(b => b.id === idTempahan);
+    if (!booking) return;
+
+    document.getElementById('editModalAlert').innerHTML = '';
+    document.getElementById('editBookingId').value = booking.id;
+    document.getElementById('editBookingIdLabel').innerText = booking.id;
+    document.getElementById('editNamaGuru').value = booking.namaGuru;
+    document.getElementById('editEmailGuru').value = booking.emailGuru;
+    document.getElementById('editNoTel').value = booking.noTel;
+    document.getElementById('editTarikhGuna').value = booking.tarikh;
+    document.getElementById('editMasaMula').value = booking.masaMula;
+    document.getElementById('editMasaTamat').value = booking.masaTamat;
+    document.getElementById('editKelasLokasi').value = booking.kelas;
+    document.getElementById('editTujuan').value = booking.tujuan || 'PdP dalam kelas';
+
+    editingOriginalUnits = String(booking.noPeranti || '')
+      .split(',')
+      .map(u => u.includes(':') ? u.split(':').pop().trim() : u.trim())
+      .filter(Boolean);
+
+    renderEditDeviceCheckboxes(editingOriginalUnits);
+    const modal = new bootstrap.Modal(document.getElementById('editBookingModal'));
+    modal.show();
+  }
+
+  function renderEditDeviceCheckboxes(preselectedUnits = null) {
+    const container = document.getElementById('editDeviceContainer');
+    const idEdit = document.getElementById('editBookingId').value;
+    const tarikh = document.getElementById('editTarikhGuna').value;
+    const mula = document.getElementById('editMasaMula').value;
+    const tamat = document.getElementById('editMasaTamat').value;
+
+    const chosenUnits = Array.isArray(preselectedUnits)
+      ? preselectedUnits
+      : Array.from(document.querySelectorAll('.edit-unit-checkbox:checked')).map(cb => cb.getAttribute('data-unit'));
+
+    const occupiedMap = getOccupiedMap(tarikh, mula, tamat, idEdit);
+
+    container.innerHTML = perantiData.map((p, groupIdx) => {
+      const busySet = occupiedMap.get(p.nama) || new Set();
+      const groupId = `edit_group_${groupIdx}`;
+
+      const unitsHtml = p.units.map(unit => {
+        const isOccupied = busySet.has(unit);
+        const checked = !isOccupied && chosenUnits.includes(unit) ? 'checked' : '';
+        return `
+          <label class="unit-check-item ${isOccupied ? 'occupied-item' : ''}">
+            <input type="checkbox" class="form-check-input edit-unit-checkbox m-0"
+                   data-peranti="${escapeHtml(p.nama)}"
+                   data-unit="${escapeHtml(unit)}"
+                   ${isOccupied ? 'disabled' : ''}
+                   ${checked}
+                   onchange="updateEditUnitCount()">
+            <span>${escapeHtml(unit)}</span>
+          </label>
+        `;
+      }).join('');
+
+      return `
+        <div class="device-group-card" id="${groupId}">
+          <div class="fw-bold text-primary small">${escapeHtml(p.nama)}</div>
+          <div class="unit-grid">${unitsHtml}</div>
+        </div>
+      `;
+    }).join('');
+
+    updateEditUnitCount();
+  }
+
+  function updateEditUnitCount() {
+    const count = document.querySelectorAll('.edit-unit-checkbox:checked').length;
+    document.getElementById('editSelectedCountBadge').innerText = `${count} unit dipilih`;
+  }
+
+  document.getElementById('editBookingForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const idTempahan = document.getElementById('editBookingId').value;
+    const masaMula = document.getElementById('editMasaMula').value;
+    const masaTamat = document.getElementById('editMasaTamat').value;
+
+    if (masaMula >= masaTamat) {
+      document.getElementById('editModalAlert').innerHTML = '<div class="alert alert-danger py-2 small">Masa Tamat mestilah selepas Masa Mula.</div>';
+      return;
+    }
+
+    const items = Array.from(document.querySelectorAll('.edit-unit-checkbox:checked')).map(cb => ({
+      peranti: cb.getAttribute('data-peranti'),
+      unit: cb.getAttribute('data-unit')
+    }));
+
+    if (items.length === 0) {
+      document.getElementById('editModalAlert').innerHTML = '<div class="alert alert-danger py-2 small">Sila pilih sekurang-kurangnya satu unit peranti.</div>';
+      return;
+    }
+
+    const payload = {
+      action: 'editBooking',
+      idTempahan: idTempahan,
+      namaGuru: document.getElementById('editNamaGuru').value,
+      emailGuru: document.getElementById('editEmailGuru').value,
+      noTel: document.getElementById('editNoTel').value,
+      tarikhGuna: document.getElementById('editTarikhGuna').value,
+      masaMula: masaMula,
+      masaTamat: masaTamat,
+      items: items,
+      kuantiti: items.length,
+      kelasLokasi: document.getElementById('editKelasLokasi').value,
+      tujuan: document.getElementById('editTujuan').value
+    };
+
+    toggleLoader(true, 'Menyimpan perubahan tempahan...');
+    try {
+      const response = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const res = await response.json();
+
+      if (res.success) {
+        const modalEl = document.getElementById('editBookingModal');
+        const modal = bootstrap.Modal.getInstance(modalEl);
+        modal.hide();
+
+        showAlert('success', res.message);
+        currentBookings = res.bookings;
+        renderCalendar();
+        renderSelectedDateDetails(selectedCalendarDate);
+        renderMultiDeviceCheckboxes();
+        renderLiveTable();
+      } else {
+        document.getElementById('editModalAlert').innerHTML = `<div class="alert alert-danger py-2 small">${escapeHtml(res.message)}</div>`;
+      }
+    } catch (err) {
+      document.getElementById('editModalAlert').innerHTML = '<div class="alert alert-danger py-2 small">Ralat menyimpan perubahan.</div>';
+    } finally {
+      toggleLoader(false);
+    }
+  });
+
+  // HANTAR TEMPAHAN BAHARU
   document.getElementById('bookingForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     const masaMula = document.getElementById('masaMula').value;
     const masaTamat = document.getElementById('masaTamat').value;
-    const selectedUnits = getCheckedUnits();
+    const selectedItems = getCheckedItems();
 
     if (masaMula >= masaTamat) {
       showAlert('danger', 'Masa Tamat mestilah selepas Masa Mula.');
       return;
     }
 
-    if (selectedUnits.length === 0) {
-      showAlert('danger', 'Sila tick sekurang-kurangnya satu nombor peranti yang dipinjam.');
+    if (selectedItems.length === 0) {
+      showAlert('danger', 'Sila pilih sekurang-kurangnya satu nombor peranti / set yang dipinjam.');
       return;
     }
 
@@ -713,9 +1287,8 @@
       namaGuru: document.getElementById('namaGuru').value,
       emailGuru: document.getElementById('emailGuru').value,
       noTel: document.getElementById('noTel').value,
-      peranti: document.getElementById('peranti').value,
-      kuantiti: selectedUnits.length,
-      noPerantiList: selectedUnits,
+      items: selectedItems,
+      kuantiti: selectedItems.length,
       tarikhGuna: document.getElementById('tarikhGuna').value,
       masaMula: masaMula,
       masaTamat: masaTamat,
@@ -723,7 +1296,7 @@
       tujuan: document.getElementById('tujuan').value
     };
 
-    toggleLoader(true, 'Menghantar permohonan tempahan...');
+    toggleLoader(true, 'Menghantar tempahan & notifikasi...');
     try {
       const response = await fetch(SCRIPT_URL, {
         method: 'POST',
@@ -734,9 +1307,13 @@
 
       if (res.success) {
         showAlert('success', res.message);
+        const keepDate = document.getElementById('tarikhGuna').value;
         document.getElementById('bookingForm').reset();
+        document.getElementById('tarikhGuna').value = keepDate;
         currentBookings = res.bookings;
-        renderUnitCheckboxes();
+        renderCalendar();
+        renderSelectedDateDetails(keepDate);
+        renderMultiDeviceCheckboxes();
         renderLiveTable();
       } else {
         showAlert('danger', res.message);
@@ -763,7 +1340,9 @@
       if (res.success) {
         showAlert('success', res.message);
         currentBookings = res.bookings;
-        renderUnitCheckboxes();
+        renderCalendar();
+        renderSelectedDateDetails(selectedCalendarDate);
+        renderMultiDeviceCheckboxes();
         renderLiveTable();
       } else {
         showAlert('danger', res.message);
@@ -791,11 +1370,27 @@
 
       if (res.success) {
         isAdmin = true;
+        activeAdminName = res.adminName || 'Penyelaras ICT';
         adminCreds = { username, password };
 
         const modalEl = document.getElementById('adminLoginModal');
         const modal = bootstrap.Modal.getInstance(modalEl);
         modal.hide();
+
+        document.getElementById('adminActiveBar').innerHTML = `
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+              <span class="fw-bold text-dark">🛠️ Mod ${escapeHtml(activeAdminName)} Aktif:</span>
+              <span class="text-muted small ms-1">Luluskan/tolak permohonan atau buka laman cetak laporan bulanan.</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <button type="button" class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold" onclick="openMonthlyPrintModal()">
+                🖨️ Laman Cetak Mengikut Bulan
+              </button>
+              <span class="badge bg-warning text-dark">${escapeHtml(activeAdminName)}</span>
+            </div>
+          </div>
+        `;
 
         document.getElementById('btnOpenAdmin').classList.add('d-none');
         document.getElementById('btnLogoutAdmin').classList.remove('d-none');
@@ -833,7 +1428,9 @@
       if (res.success) {
         showAlert('success', res.message);
         currentBookings = res.bookings;
-        renderUnitCheckboxes();
+        renderCalendar();
+        renderSelectedDateDetails(selectedCalendarDate);
+        renderMultiDeviceCheckboxes();
         renderLiveTable();
       } else {
         showAlert('danger', res.message);
@@ -847,6 +1444,7 @@
 
   function logoutAdmin() {
     isAdmin = false;
+    activeAdminName = '';
     adminCreds = { username: '', password: '' };
     document.getElementById('btnOpenAdmin').classList.remove('d-none');
     document.getElementById('btnLogoutAdmin').classList.add('d-none');
@@ -854,7 +1452,7 @@
     renderLiveTable();
   }
 
-  // LAMAN CETAK MENGIKUT BULAN (PENYELARAS ICT)
+  // CETAK MENGIKUT BULAN (PENYELARAS ICT)
   function openMonthlyPrintModal() {
     if (!isAdmin) return;
 
