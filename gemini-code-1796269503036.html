@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Tempahan Peranti ICT - Sekolah Sungai Tiram</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f0f4f8; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .header-banner { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 28px 0; border-radius: 0 0 18px 18px; margin-bottom: 28px; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2); }
+    .card { border: none; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+    .loading-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.85); z-index: 9999; flex-direction: column; justify-content: center; align-items: center; }
+  </style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loader">
+  <div class="spinner-border text-primary mb-2" style="width: 3rem; height: 3rem;" role="status"></div>
+  <div class="fw-semibold text-primary">Menyambung ke pangkalan data...</div>
+</div>
+
+<div class="header-banner text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-1">Sistem Tempahan Peranti ICT</h2>
+    <p class="mb-0 opacity-75">Sekolah Sungai Tiram — Semakan Live & Tempahan Dalam Talian</p>
+  </div>
+</div>
+
+<div class="container mb-5">
+  <div class="row g-4">
+    
+    <!-- BORANG TEMPAHAN -->
+    <div class="col-lg-5">
+      <div class="card p-4">
+        <h5 class="fw-bold text-primary mb-3">📝 Borang Tempahan Baharu</h5>
+        <div id="alertBox"></div>
+
+        <form id="bookingForm">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Nama Guru</label>
+            <select class="form-select" id="namaGuru" required onchange="autoFillGuru()">
+              <option value="">-- Memuatkan senarai guru... --</option>
+            </select>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-md-6">
+              <label class="form-label small text-muted">E-mel DELIMa</label>
+              <input type="email" class="form-control form-control-sm bg-light" id="emailGuru" readonly>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-muted">No. Telefon</label>
+              <input type="text" class="form-control form-control-sm bg-light" id="noTel" readonly>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Pilih Peranti / Set</label>
+            <select class="form-select" id="peranti" required>
+              <option value="">-- Memuatkan peranti... --</option>
+            </select>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-md-7">
+              <label class="form-label fw-semibold">Tarikh Penggunaan</label>
+              <input type="date" class="form-control" id="tarikhGuna" required>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label fw-semibold">Kuantiti Unit</label>
+              <input type="number" class="form-control" id="kuantiti" value="1" min="1" max="40" required>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label fw-semibold">Masa Mula</label>
+              <input type="time" class="form-control" id="masaMula" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-semibold">Masa Tamat</label>
+              <input type="time" class="form-control" id="masaTamat" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Kelas / Lokasi Penggunaan</label>
+            <input type="text" class="form-control" id="kelasLokasi" placeholder="Contoh: 4 Ibnu Sina / Dewan" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Tujuan</label>
+            <select class="form-select" id="tujuan" required>
+              <option value="PdP dalam kelas">PdP dalam kelas</option>
+              <option value="Pentaksiran / Ujian">Pentaksiran / Ujian</option>
+              <option value="Bengkel / Mesyuarat">Bengkel / Mesyuarat</option>
+              <option value="Program Sekolah">Program Sekolah</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 fw-bold py-2">Hantar Tempahan</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- JADUAL LIVE -->
+    <div class="col-lg-7">
+      <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold text-dark mb-0">📅 Jadual Tempahan Semasa (Live)</h5>
+          <button class="btn btn-outline-primary btn-sm" onclick="loadData()">🔄 Segar Semula</button>
+        </div>
+        <p class="text-muted small">Semak slot masa yang telah ditempah di bawah sebelum membuat tempahan baharu.</p>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Tarikh</th>
+                <th>Masa</th>
+                <th>Peranti</th>
+                <th>Peminjam & Kelas</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="liveTableBody">
+              <tr><td colspan="5" class="text-center text-muted py-4">Memuatkan jadual live...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // URL Web App Google Apps Script Anda
+  const SCRIPT_URL = 'https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbwIaSp3CiThHGeO83vCtxvmlhJ02JF13z94mqmJV2ESpPPJWFVlRKO6foUJZ0SPl78C/exec';
+  let guruData = [];
+
+  window.onload = function() {
+    document.getElementById('tarikhGuna').min = new Date().toISOString().split('T')[0];
+    loadData();
+  };
+
+  async function loadData() {
+    document.getElementById('loader').style.display = 'flex';
+    try {
+      const response = await fetch(SCRIPT_URL);
+      const data = await response.json();
+      
+      // Isi Dropdown Guru
+      guruData = data.guru || [];
+      const guruSelect = document.getElementById('namaGuru');
+      guruSelect.innerHTML = '<option value="">-- Sila Pilih Nama Anda --</option>';
+      guruData.forEach(g => {
+        guruSelect.innerHTML += `<option value="${g.nama}">${g.nama}</option>`;
+      });
+
+      // Isi Dropdown Peranti
+      const perantiSelect = document.getElementById('peranti');
+      perantiSelect.innerHTML = '<option value="">-- Sila Pilih Peranti --</option>';
+      (data.peranti || []).forEach(p => {
+        perantiSelect.innerHTML += `<option value="${p.nama}">${p.nama} (Stok: ${p.stok})</option>`;
+      });
+
+      renderLiveTable(data.tempahan || []);
+    } catch (error) {
+      showAlert('danger', 'Gagal memuatkan data. Pastikan tetapan Apps Script "Who has access" adalah "Anyone".');
+      console.error(error);
+    } finally {
+      document.getElementById('loader').style.display = 'none';
+    }
+  }
+
+  function autoFillGuru() {
+    const selectedName = document.getElementById('namaGuru').value;
+    const found = guruData.find(g => g.nama === selectedName);
+    document.getElementById('emailGuru').value = found ? found.email : '';
+    document.getElementById('noTel').value = found ? found.tel : '';
+  }
+
+  function renderLiveTable(bookings) {
+    const tbody = document.getElementById('liveTableBody');
+    if (bookings.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="text-center text-success py-4">✅ Tiada tempahan aktif. Semua peranti tersedia!</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = '';
+    bookings.forEach(b => {
+      tbody.innerHTML += `
+        <tr>
+          <td class="fw-semibold">${b.tarikhPaparan}</td>
+          <td><span class="badge bg-light text-dark border">${b.masaMula} - ${b.masaTamat}</span></td>
+          <td class="fw-bold text-primary">${b.peranti} <small class="text-muted">(${b.kuantiti} unit)</small></td>
+          <td>${b.namaGuru}<br><small class="text-muted">📍 ${b.kelas}</small></td>
+          <td><span class="badge bg-danger">Ditempah</span></td>
+        </tr>
+      `;
+    });
+  }
+
+  document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const masaMula = document.getElementById('masaMula').value;
+    const masaTamat = document.getElementById('masaTamat').value;
+
+    if (masaMula >= masaTamat) {
+      showAlert('danger', 'Masa Tamat mestilah selepas Masa Mula.');
+      return;
+    }
+
+    const formObj = {
+      namaGuru: document.getElementById('namaGuru').value,
+      emailGuru: document.getElementById('emailGuru').value,
+      noTel: document.getElementById('noTel').value,
+      peranti: document.getElementById('peranti').value,
+      kuantiti: document.getElementById('kuantiti').value,
+      tarikhGuna: document.getElementById('tarikhGuna').value,
+      masaMula: masaMula,
+      masaTamat: masaTamat,
+      kelasLokasi: document.getElementById('kelasLokasi').value,
+      tujuan: document.getElementById('tujuan').value
+    };
+
+    document.getElementById('loader').style.display = 'flex';
+    try {
+      // Hantar data menggunakan text/plain untuk mengelakkan sekatan CORS preflight
+      const response = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(formObj)
+      });
+      const res = await response.json();
+
+      if (res.success) {
+        showAlert('success', res.message);
+        document.getElementById('bookingForm').reset();
+        renderLiveTable(res.bookings);
+      } else {
+        showAlert('danger', res.message);
+      }
+    } catch (error) {
+      showAlert('danger', 'Ralat menghantar tempahan. Sila cuba sebentar lagi.');
+      console.error(error);
+    } finally {
+      document.getElementById('loader').style.display = 'none';
+    }
+  });
+
+  function showAlert(type, msg) {
+    document.getElementById('alertBox').innerHTML = `
+      <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+        ${msg}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    `;
+  }
+</script>
+
+</body>
+</html>
